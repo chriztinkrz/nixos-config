@@ -244,6 +244,7 @@
   acpi
   kdePackages.kdenlive
   ytm-player
+  inputs.nixcraft.packages.${pkgs.stdenv.hostPlatform.system}.filmcraft
 
   ]++ (import ./legacy_launcher/legacy_launcher.nix { inherit pkgs; });
 }
