@@ -1,6 +1,6 @@
 hl.config({
     animations = {
-        enabled = true,
+        enabled = false,
     },
 })
 
@@ -154,7 +154,7 @@ hl.animation({
 })
 hl.animation({
     leaf    = "borderangle",
-    enabled = true,
+    enabled = false,
     speed   = 30,
     bezier  = "liner",
     style   = "loop",

@@ -8,6 +8,7 @@
     # inputs.nix-flatpak.nixosModules.nix-flatpak
     inputs.home-manager.nixosModules.home-manager
     inputs.nix-index-database.nixosModules.default
+    inputs.scroll.nixosModules.default
     # inputs.mikuPlymouth.nixosModules.default
   ];
 

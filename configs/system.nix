@@ -221,6 +221,11 @@
   services.gvfs.enable = true;
   services.udisks2.enable = true;
   services.devmon.enable = true;
+  security.polkit.enable = true;
+  xdg.portal = {
+    enable = true;
+    wlr.enable = true;
+  };
   /* services.xserver = {
     enable = true;
     desktopManager = {

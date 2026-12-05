@@ -43,13 +43,13 @@ hl.config({
         dim_modal          = true,
         dim_special        = 0.3,
         shadow             = {
-            enabled      = true,
+            enabled      = false,
             range        = 4,
             render_power = 3,
             color        = 0xee1a1a1a,
         },
         blur               = {
-            enabled = true,
+            enabled = false,
             xray = true,
             size = 2,
             passes = 2,

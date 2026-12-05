@@ -14,9 +14,14 @@
   programs.hyprland= {
     enable = true;
     /* package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-    portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland; */
+    portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.--desktop-portal-hyprland; */
   };
   # programs.niri.enable = true;
+  programs.sway = {
+    enable = true;
+    wrapperFeatures.gtk = true;
+  };
+  programs.scroll.enable = true;
   programs.hyprlock.enable = true;
   programs.waybar.enable = true;
   # programs.steam.enable = true;
@@ -231,14 +236,16 @@
   easyeffects
   wl-kbptr
   wlrctl
-  heroic
+  /* heroic
 
     (lib.hiPrio (pkgs.runCommand "patched-heroic-desktop" {} ''
       mkdir -p $out/share/applications
       sed 's|^Exec=.*|Exec=heroic --enable-features=UseOzonePlatform --ozone-platform=x11|' \
         ${pkgs.heroic}/share/applications/com.heroicgameslauncher.hgl.desktop \
-        > $out/share/applications/com.heroicgameslauncher.hgl.desktop
-    ''))
+        > $out/share/application
+        Reason: 1 dependency failed.
+        Output paths:s/com.heroicgameslauncher.hgl.desktop
+        '')) */
 
   powertop
   acpi

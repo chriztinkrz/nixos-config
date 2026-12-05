@@ -1,89 +1,66 @@
-
 set $mod Mod4
 set $alt Mod1
 
-output eDP-1 resolution 1920x1080 position 1920,1080 scale 0.8
+output eDP-1 resolution 1920x1080 position 1920,1080 scale 0.61
 
 font pango:monospace 8
 
-# exec --no-startup-id dex --autostart --environment i3
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 exec hyprlock --immediate
 exec ~/.config/hypr/scripts/startup_script.sh
 exec avizo-service
 exec wl-paste --watch cliphist store
-# exec quickshell -p ~/.config/hypr/qs-hyprview/shell.qml
 
-# audio and brightness controls
-bindsym $alt+f2 exec volumectl -u up
-bindsym $alt+f1 exec volumectl -u down
-bindsym $alt+f3 exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-bindsym f2 exec playerctl play-pause
-bindsym f1 exec playerctl previous
-bindsym f3 exec playerctl next
-bindsym shift+f2 exec lightctl up
-bindsym shift+f1 exec lightctl down
+# drag and resize windows with mouse ($mod + left/right click)
+floating_modifier $mod normal
 
-# to drag windows with mouse
-floating_modifier $mod
-
-# kill focused window
-bindsym Ctrl+Shift+z kill
-
-# applications
-bindsym $mod+Return exec foot
-bindsym $mod+b exec zen-beta
-bindsym $mod+e exec nautilus --new-window
-
-# rofi
-bindsym $mod+space exec --no-startup-id "rofi -show drun -theme-str 'listview {lines: 10;}' -theme-str 'window {width: 17%;}'"
-bindsym $alt+ctrl+s exec ~/.config/rofi/scripts/select-audio.sh
+# --- rofi & vicinae ---
 bindsym $mod+grave exec ~/.config/rofi/scripts/wallpaper-rofi-2.sh
-bindsym $mod+shift+b exec ~/.config/rofi/scripts/rofi-bluetooth-claude.sh
-bindsym $mod+v exec ~/.config/rofi/scripts/clipboard.sh
-bindsym $mod+shift+v exec rofi -modi emoji -show emoji -theme-str 'listview {lines: 10;}' -theme-str 'window {width: 30%;}'
-bindsym $mod+escape exec rofi-power
-# bindsym $mod+shift+c exec rofi -show calc -theme-str 'window { width: 15%; }' -theme-str 'listview {lines: 0;}'
+bindsym $mod+space exec vicinae vicinae://launch/system/browse-apps
+bindsym $mod+$alt+space exec vicinae toggle
+bindsym $mod+Shift+grave exec vicinae vicinae://launch/@sovereign/store.vicinae.awww-switcher/wprandom
+bindsym Ctrl+$alt+s exec vicinae vicinae://launch/@rastsislaux/store.vicinae.pulseaudio/outputDevices
+bindsym $mod+Shift+b exec vicinae vicinae://launch/@Gelei/store.vicinae.bluetooth/devices
+bindsym $mod+Ctrl+Shift+b exec vicinae vicinae://extensions/Gelei/bluetooth/scan
+bindsym $mod+$alt+e exec vicinae vicinae://launch/files/search
+bindsym $mod+ctrl+v exec vicinae vicinae://launch/clipboard/history
+bindsym $mod+Shift+v exec vicinae vicinae://launch/core/search-emojis
 
-# other stuff to escape quickshell
+# --- miscellaneous & screen recording ---
 bindsym $mod+l exec hyprlock
 bindsym $mod+n exec makoctl dismiss -a
-bindsym $mod+f5 exec gpu-screen-recorder -w screen -f 60 -fm cfr -k h264 -c mp4 -a $(pactl get-default-sink).monitor -o ~/Videos/gpu-screen-recorder/$(date +%d.%m.%Y_%I:%M%p).mp4 & notify-send 'recording started'
-bindsym $mod+f4 exec pkill -INT -f gpu-screen-recorder && notify-send 'recording stopped'
+bindsym $mod+f5 exec gpu-screen-recorder -w screen -f 60 -fm cfr -k h264 -c mp4 -a $(pactl get-default-sink).monitor -o ~/Videos/gpu-screen-recorder/whatsapp_raw.mp4 & notify-send 'recording started'
+bindsym $mod+f4 exec "killall gpu-screen-recorder; notify-send 'recording stopped'; sleep 1 && ffmpeg -i ~/Videos/gpu-screen-recorder/whatsapp_raw.mp4 -c:v libx264 -profile:v main -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart ~/Videos/gpu-screen-recorder/$(date +%d.%m.%Y_%I:%M%p).mp4 && rm ~/Videos/gpu-screen-recorder/whatsapp_raw.mp4"
+bindsym $mod+Escape exec wlogout
+bindsym $mod+c exec fish -c toggle_effects
+bindsym Ctrl+f4 exec pkill wl
 
-# change focus
+# --- mouse controls (wlrctl / wl-kbptr) ---
+bindsym $mod+i exec wlrctl pointer move 0 -50
+bindsym $mod+u exec wlrctl pointer move 0 50
+bindsym $mod+o exec wlrctl pointer move -50 0
+bindsym $mod+p exec wlrctl pointer move 50 0
+bindsym $mod+h exec wlrctl pointer click left
+bindsym $mod+k exec wl-kbptr
+bindsym $mod+j exec wl-kbptr -o modes=floating,click -o mode_floating.source=detect
+bindsym $mod+semicolon exec "wl-kbptr && wlrctl pointer click left"
+
+# --- apps ---
+bindsym $mod+Return exec foot
+bindsym $mod+b exec zen-beta
+bindsym $mod+Ctrl+b exec zen-beta --private-window
+bindsym $mod+e exec nautilus --new-window
+
+# --- focus ---
 bindsym $alt+a focus left
-bindsym $alt+s focus down
-bindsym $alt+w focus up
 bindsym $alt+d focus right
-
-# move focused window
-bindsym Ctrl+Shift+a move left
-bindsym Ctrl+Shift+s move down
-bindsym Ctrl+Shift+w move up
-bindsym Ctrl+Shift+d move right
-bindsym $mod+Shift+Right move right
-
-# split
-bindsym $mod+x split h
-bindsym $mod+c split v
-
-# enter fullscreen mode for the focused container
-bindsym $mod+f fullscreen toggle
-
-# change container layout (stacked, tabbed, toggle split)
-# bindsym $mod+s layout stacking
-# bindsym $mod+w layout tabbed
-# bindsym $mod+e layout toggle split
-
-# tiling / floating
-bindsym $mod+T floating toggle
-bindsym $mod+shift+t focus mode_toggle
-
-# focus the parent / child container
+bindsym $alt+w focus up
+bindsym $alt+s focus down
+bindsym $mod+Shift+t focus mode_toggle
 bindsym $mod+a focus parent
-#bindsym $mod+d focus child
+bindsym $mod+d focus child
 
+# --- workspaces ---
 set $ws1 "1"
 set $ws2 "2"
 set $ws3 "3"
@@ -107,10 +84,10 @@ bindsym $mod+8 workspace number $ws8
 bindsym $mod+9 workspace number $ws9
 bindsym $mod+0 workspace number $ws10
 
-# switch to relative workspace
-bindsym $mod+s workspace next
+# relative workspace switch
 bindsym $mod+w workspace prev
-bindsym $mod+tab workspace back_and_forth
+bindsym $mod+s workspace next
+bindsym $mod+Tab workspace back_and_forth
 
 # move focused container to workspace
 bindsym Ctrl+Shift+1 move container to workspace number $ws1
@@ -123,46 +100,77 @@ bindsym Ctrl+Shift+7 move container to workspace number $ws7
 bindsym Ctrl+Shift+8 move container to workspace number $ws8
 bindsym Ctrl+Shift+9 move container to workspace number $ws9
 bindsym Ctrl+Shift+0 move container to workspace number $ws10
+bindsym $mod+Shift+w move container to workspace prev
+bindsym $mod+Shift+s move container to workspace next
 
-gaps inner 16
-gaps top -5
-# gaps outer 0
+# --- move windows ---
+bindsym Ctrl+Shift+a move left
+bindsym Ctrl+Shift+d move right
+bindsym Ctrl+Shift+w move up
+bindsym Ctrl+Shift+s move down
 
-blur enable
-corner_radius 7
-default_border pixel 4
+# --- layout & window controls ---
+bindsym $mod+t floating toggle
+bindsym $mod+f fullscreen toggle
+bindsym Ctrl+Shift+z kill
+bindsym $mod+x split h
+bindsym $mod+v split v
 
-set $opacity 0.9
-for_window [app_id="foot"] opacity 0.6
-for_window [class=".*"] opacity $opacity
-for_window [app_id=".*"] opacity $opacity
-for_window [app_id="dev.zed.Zed"] opacity 0.7
+# --- groups (tabbed containers in sway) ---
+bindsym $alt+Shift+w layout stacking
+bindsym $alt+Shift+e focus right
+bindsym $alt+Shift+q focus left
+bindsym $alt+Shift+d move right
+bindsym $alt+Shift+a move left
 
-# reload the configuration file
+# --- direct resizing (replaces scrolling colresize) ---
+bindsym $mod+Ctrl+d resize grow width 3 ppt
+bindsym $mod+Ctrl+a resize shrink width 3 ppt
+bindsym $mod+Ctrl+Shift+d resize grow height 3 ppt
+bindsym $mod+Ctrl+Shift+a resize shrink height 3 ppt
+
+# --- scratchpad ---
+bindsym $alt+Shift+s scratchpad show
+bindsym $mod+$alt+Shift+s move scratchpad
+
+# --- audio, media & brightness ---
+bindsym --locked $alt+f2 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+ -l 1
+bindsym --locked $alt+f1 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-
+bindsym --locked $alt+f3 exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym $alt+f4 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 100%
+
+bindsym --locked f2 exec playerctl play-pause
+bindsym --locked f1 exec playerctl previous
+bindsym --locked f3 exec playerctl next
+
+bindsym --locked Shift+f2 exec lightctl up 5
+bindsym --locked Shift+f1 exec lightctl down 5
+bindsym --locked $alt+Shift+f2 exec lightctl up 1
+bindsym --locked $alt+Shift+f1 exec lightctl down 1
+
+# laptop hardware keys
+bindsym XF86AudioRaiseVolume exec volumectl -u up
+bindsym XF86AudioLowerVolume exec volumectl -u down
+bindsym XF86MonBrightnessUp exec lightctl up
+bindsym XF86MonBrightnessDown exec lightctl down
+
+# --- screenshots (grim + slurp + wl-copy) ---
+bindsym $mod+f8 exec grim - | wl-copy && notify-send "Output copied"
+bindsym $mod+f7 exec grim -g "$(slurp)" - | wl-copy && notify-send "Region copied"
+bindsym $mod+f6 exec swaymsg -t get_tree | jq -r '.. | select(.focused?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | grim -g - - | wl-copy && notify-send "Window copied"
+
+# --- appearance & gaps ---
+# gaps inner 16
+# gaps top -5
+
+# blur enable
+# corner_radius 7
+# default_border pixel 4
+
+# reload / restart sway
 bindsym $mod+r reload
 bindsym $mod+Shift+r restart
 
-# resize window (you can also use the mouse for that)
-mode "resize" {
-        # These bindings trigger as soon as you enter the resize mode
-
-        # Pressing left will shrink the window’s width.
-        # Pressing right will grow the window’s width.
-        # Pressing up will shrink the window’s height.
-        # Pressing down will grow the window’s height.
-        bindsym j resize shrink width 10 px or 10 ppt
-        bindsym k resize grow height 10 px or 10 ppt
-        bindsym l resize shrink height 10 px or 10 ppt
-        bindsym semicolon resize grow width 10 px or 10 ppt
-
-        # same bindings, but for the arrow keys
-        bindsym Left resize shrink width 10 px or 10 ppt
-        bindsym Down resize grow height 10 px or 10 ppt
-        bindsym Up resize shrink height 10 px or 10 ppt
-        bindsym Right resize grow width 10 px or 10 ppt
-
-        # back to normal: Enter or Escape or $mod+r
-        bindsym Return mode "default"
-        bindsym Escape mode "default"
-        bindsym $mod+r mode "default"
-}
+focus_wrapping no
+default_border pixel 10
+default_floating_border pixel 10
