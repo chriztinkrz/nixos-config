@@ -149,7 +149,7 @@ hl.curve("spring_special",
 hl.animation({
     leaf    = "border",
     enabled = true,
-    speed   = 10,
+    speed   = 3,
     bezier  = "liner",
 })
 hl.animation({
