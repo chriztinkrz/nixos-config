@@ -1,6 +1,6 @@
 hl.config({
     animations = {
-        enabled = false,
+        enabled = true,
     },
 })
 
@@ -105,28 +105,28 @@ hl.curve("spring_menu",
 hl.curve("spring_window",
     {   type = "spring",
         mass = 1,
-        stiffness = 15,
-        dampening = 4,
+        stiffness = 35,
+        dampening = 3,
     }
 )
 hl.curve("spring_open",
     {   type = "spring",
         mass = 1,
-        stiffness = 50,
-        dampening = 10,
+        stiffness = 100,
+        dampening = 13,
     }
 )
 hl.curve("spring_open_layer",
     {   type = "spring",
         mass = 1,
-        stiffness = 75,
-        dampening = 13,
+        stiffness = 125,
+        dampening = 16,
     }
 )
 hl.curve("spring_move",
     {   type = "spring",
         mass = 1,
-        stiffness = 15,
+        stiffness = 35,
         dampening = 3,
     }
 )
@@ -140,8 +140,8 @@ hl.curve("spring_workspace",
 hl.curve("spring_special",
     {   type = "spring",
         mass = 1,
-        stiffness = 60,
-        dampening = 10,
+        stiffness = 100,
+        dampening = 13,
     }
 )
 
@@ -149,7 +149,7 @@ hl.curve("spring_special",
 hl.animation({
     leaf    = "border",
     enabled = true,
-    speed   = 4,
+    speed   = 10,
     bezier  = "liner",
 })
 hl.animation({
@@ -162,14 +162,14 @@ hl.animation({
 hl.animation({
     leaf    = "windows",
     enabled = true,
-    speed   = 2,
+    speed   = 50,
     spring  = "spring_window",
     style   = "slide",
 })
 hl.animation({
     leaf    = "windowsIn",
     enabled = true,
-    speed   = 5,
+    speed   = 10,
     spring  = "spring_open",
     -- bezier  = "winIn",
     style   = "slide",
@@ -177,14 +177,14 @@ hl.animation({
 hl.animation({
     leaf    = "windowsOut",
     enabled = true,
-    speed   = 2,
+    speed   = 10,
     spring  = "spring_window",
     style   = "slide",
 })
 hl.animation({
     leaf    = "windowsMove",
     enabled = true,
-    speed   = 15,
+    speed   = 12,
     -- spring  = "spring_move",
     bezier  = "wind",
     style   = "popins",
@@ -225,14 +225,14 @@ hl.animation({
 hl.animation({
     leaf    = "workspaces",
     enabled = true,
-    speed   = 5,
+    speed   = 3,
     bezier  = "wind",
     style   = "fade",
 })
 hl.animation({
     leaf    = "zoomFactor",
     enabled = true,
-    speed   = 12,
+    speed   = 10,
     bezier  = "workspace",
 })
 hl.animation({
