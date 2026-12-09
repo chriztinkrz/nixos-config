@@ -249,9 +249,37 @@
 
   powertop
   acpi
-  kdePackages.kdenlive
+
+  (  (pkgs.symlinkJoin {
+    name = "kdenlive-scaled";
+    paths = [
+      pkgs.kdePackages.kdenlive
+      pkgs.kdePackages.plasma-integration
+    ];
+    buildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/kdenlive \
+        --set QT_SCALE_FACTOR 1.2 \
+        --set QT_QPA_PLATFORMTHEME kde \
+        --prefix QT_PLUGIN_PATH : "${pkgs.kdePackages.plasma-integration}/${pkgs.kdePackages.qtbase.qtPluginPrefix}" \
+        --prefix LD_LIBRARY_PATH : "${pkgs.lib.makeLibraryPath [
+          pkgs.stdenv.cc.cc.lib
+          pkgs.zlib
+          pkgs.glib
+          pkgs.libGL
+          pkgs.libxkbcommon
+          pkgs.fontconfig
+          pkgs.freetype
+        ]}"
+    '';
+  }))
+
   ytm-player
   inputs.nixcraft.packages.${pkgs.stdenv.hostPlatform.system}.filmcraft
+  (python3.withPackages (ps: with ps; [
+      pip
+      virtualenv
+    ]))
 
   ]++ (import ./legacy_launcher/legacy_launcher.nix { inherit pkgs; });
 }

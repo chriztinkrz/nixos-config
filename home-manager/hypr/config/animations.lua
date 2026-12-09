@@ -161,7 +161,7 @@ hl.animation({
 })
 hl.animation({
     leaf    = "windows",
-    enabled = true,
+    enabled = false,
     speed   = 50,
     spring  = "spring_window",
     style   = "slide",

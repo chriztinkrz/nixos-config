@@ -125,7 +125,10 @@ local function setup_binds(deps)
     hl.bind("SUPER + CTRL + SHIFT + Z", hl.dsp.layout("colresize +conf"))
     hl.bind("SUPER + CTRL + SHIFT + X", hl.dsp.layout("fit active"))
     hl.bind("SUPER + CTRL + D",         hl.dsp.layout("colresize +0.03"), { repeating = true })
-    hl.bind("SUPER + CTRL + A",         hl.dsp.layout("colresize -0.03"), { repeating = true })
+    hl.bind("SUPER + CTRL + A", hl.dsp.layout("colresize -0.03"), { repeating = true })
+
+    -- resize
+
 
     -- scrolling resize but mouse
     hl.bind("SUPER + mouse:274", hl.dsp.window.drag(),   { mouse = true })
