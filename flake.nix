@@ -37,7 +37,6 @@
     nixpkgs-2605.url = "github:nixos/nixpkgs/nixos-26.05";
     ytm-player.url = "github:peternaame-boop/ytm-player";
     nixcraft.url = "github:Biaogo/nixcraft";
-    scroll.url = "github:Diax170/scroll-flake";
   };
 
   outputs = { ... }@inputs:

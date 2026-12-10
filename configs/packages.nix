@@ -21,7 +21,6 @@
     enable = true;
     wrapperFeatures.gtk = true;
   };
-  programs.scroll.enable = true;
   programs.hyprlock.enable = true;
   programs.waybar.enable = true;
   # programs.steam.enable = true;
