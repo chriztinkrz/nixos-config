@@ -19,14 +19,14 @@ hl.config({
 })
 hl.config({
     general = {
-        gaps_in     = 6,
+        gaps_in     = 8,
         gaps_out    = {
             top     = 0,
-            right   = 12,
-            bottom  = 12,
-            left    = 12,
+            right   = 16,
+            bottom  = 16,
+            left    = 16,
         },
-        border_size = 4,
+        border_size = 5,
         col                 = {
             active_border   = color7,
             inactive_border = color3,
@@ -37,8 +37,8 @@ hl.config({
 })
 hl.config({
     decoration = {
-        rounding           = 6,
-        rounding_power     = 13,
+        rounding           = 9,
+        rounding_power     = 10,
         fullscreen_opacity = 1.0,
         dim_modal          = true,
         dim_special        = 0.3,
