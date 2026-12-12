@@ -37,7 +37,7 @@ hl.config({
 })
 hl.config({
     decoration = {
-        rounding           = 9,
+        rounding           = 11,
         rounding_power     = 10,
         fullscreen_opacity = 1.0,
         dim_modal          = true,

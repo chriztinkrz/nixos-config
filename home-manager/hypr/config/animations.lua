@@ -206,7 +206,7 @@ hl.animation({
 hl.animation({
     leaf    = "layersOut",
     enabled = true,
-    speed   = 9,
+    speed   = 15,
     bezier  = "menu_decel",
     style   = "slide",
 })
