@@ -1,7 +1,10 @@
 { config, pkgs, inputs, ... }:
 {
-  # allow unfree packages
-  nixpkgs.config.allowUnfree = true;
+  # allow packages
+  nixpkgs.config = {
+    allowUnfree = true;
+    android_sdk.accept_license = true;
+  };
 
   # user packages which have programs option
   programs.gpu-screen-recorder.enable = true;
@@ -279,6 +282,7 @@
       pip
       virtualenv
     ]))
+  android-studio
 
   ]++ (import ./legacy_launcher/legacy_launcher.nix { inherit pkgs; });
 }
