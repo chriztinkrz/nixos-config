@@ -26,6 +26,7 @@ window#waybar.empty #window {
 
 .modules-left {
     padding: 0 0px;
+    margin-left: 575px;
 
     background-color: @color1; /* primary fill */
     color: @color7;
@@ -47,6 +48,7 @@ window#waybar.empty #window {
 
 .modules-right {
     padding: 0 0px;
+    margin-right: 575px;
 
     background-color: @color1;
     color: @color7;
@@ -98,14 +100,6 @@ button {
 }
 
 /* module general styles */
-
-#wireplumber {
-    min-width: 202px;
-}
-
-#battery {
-    min-width: 202px;
-}
 
 #workspaces {
     padding-right: 7px;

@@ -5,14 +5,19 @@
     "layer":"top",
     "margin-bottom": 13,
     "margin-top": 12,
+    "margin-left": 385,
+    "margin-right": 385,
     "reload_style_on_change": true,
     "fixed-center": true,
 
     "modules-left": [
         "group/cpuram",
+        "custom/music",
     ],
     "modules-center": [
+        // "niri/workspaces",
         "hyprland/workspaces",
+        "sway/workspaces",
         "clock",
     ],
     "modules-right": [
@@ -59,8 +64,8 @@
         "on-click": "foot btop",
         "on-scroll-up": "hyprctl dispatch focusworkspaceoncurrentmonitor r-1",
         "on-scroll-down": "hyprctl dispatch focusworkspaceoncurrentmonitor r+1",
-        "max-length": 7,
-        "min-length": 7
+        "max-length": 6,
+        "min-length": 6
     },
 
     "memory":{
@@ -70,8 +75,8 @@
         "on-click": "foot btop",
         "on-scroll-up": "hyprctl dispatch focusworkspaceoncurrentmonitor r-1",
         "on-scroll-down": "hyprctl dispatch focusworkspaceoncurrentmonitor r+1",
-        "min-length": 7,
-        "max-length": 7
+        "min-length": 6,
+        "max-length": 6
     },
 
     "clock": {
@@ -83,8 +88,8 @@
     },
 
 "battery": {
-    "min-length": 7,
-    "max-length": 7,
+    "min-length": 5,
+    "max-length": 5,
     "states": {
         "warning": 30,
         "critical": 30,
@@ -103,8 +108,8 @@
 
 "backlight": {
     "device": "amdgpu_bl",
-    "min-length": 7,
-    "max-length": 7,
+    "min-length": 6,
+    "max-length": 6,
     "on-scroll-up": "lightctl up",
     "on-scroll-down": "lightctl down",
     "format": "{icon}  {percent}%",
@@ -113,8 +118,8 @@
 
 "wireplumber": {
     "format": "  {volume}%",
-    "min-length": 8,
-    "max-length": 8,
+    "min-length": 6,
+    "max-length": 6,
     "on-scroll-up": "volumectl -u up",
     "on-scroll-down": "volumectl -u down",
     "format-muted": " ",
@@ -134,7 +139,7 @@
 
 "custom/music": {
     "exec": "playerctl metadata --format '{{title}}' 2>/dev/null || echo 'nothing playing.'",
-    "interval": 2,
+    "interval": 3,
     "max-length": 27,
     "min-length": 27,
     "format": "{}",
