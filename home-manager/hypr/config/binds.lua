@@ -135,7 +135,7 @@ local function setup_binds(deps)
     hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
     -- scratchpad
-    hl.bind("ALT + SHIFT + S",         toggle_magic_scratchpad)
+    hl.bind("SUPER + CONTROL + SPACE",         toggle_magic_scratchpad)
     hl.bind("SUPER + ALT + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
     -- bright / loud
