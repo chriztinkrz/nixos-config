@@ -28,7 +28,7 @@ hl.config({
         },
         border_size = 6,
         col                 = {
-            active_border   = color7,
+            active_border   = color15,
             inactive_border = color3,
         },
         resize_on_border = false,
@@ -58,10 +58,10 @@ hl.config({
             popups = true,
         },
         glow               = {
-            enabled = true,
-            range          = 15,
-            render_power = 4,
-            color   = color7,
+            enabled        = true,
+            range          = 17,
+            render_power   = 3,
+            color          = color7,
             color_inactive = color1
         }
     },
