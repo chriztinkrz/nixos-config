@@ -29,22 +29,22 @@ hl.window_rule{
 hl.window_rule{
     name    = "foot-opacity",
     match   = { class = "foot" },
-    opacity = "0.85 override 0.85 override 0.85 override",
+    opacity = "0.70 override 0.70 override 0.70 override",
 }
 hl.window_rule{
     name    = "zed-opacity",
     match   = { class = "dev.zed.Zed" },
-    opacity = "0.85 override 0.85 override 0.85 override",
+    opacity = "0.80 override 0.80 override 0.80 override",
 }
 hl.window_rule{
     name    = "nautilus-opacity",
     match   = { class = "org.gnome.Nautilus" },
-    opacity = "0.85 override 0.85 override 0.85 override",
+    opacity = "0.70 override 0.70 override 0.70 override",
 }
 hl.window_rule{
     name            = "nautilus-width",
     match           = { class = "org.gnome.Nautilus" },
-    scrolling_width = 0.1675,
+    scrolling_width = 0.18,
 }
 hl.window_rule{
     name            = "steam-width",
@@ -53,7 +53,7 @@ hl.window_rule{
 }
 hl.window_rule{
     name            = "gtav-tile",
-    match           = { class = "steam_app_2754765368" },
+    match           = { class = "steam_app_2704765368" },
     tile            = true,
     sync_fullscreen = true,
 }
@@ -65,7 +65,7 @@ hl.window_rule{
 --[[ hl.window_rule{
     name    = "zathura opacity",
     match   = { class = "org.pwmt.zathura" },
-    opacity = "0.75 override 0.75 override 0.75 override",
+    opacity = "0.70 override 0.70 override 0.70 override",
 } ]]
 
 -- layer rules --
