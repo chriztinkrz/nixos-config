@@ -49,7 +49,7 @@ hl.config({
             color        = 0xee1a1a1a,
         },
         blur               = {
-            enabled = false,
+            enabled = true,
             xray = true,
             size = 2,
             passes = 2,
