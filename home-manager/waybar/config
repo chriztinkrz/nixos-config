@@ -5,8 +5,8 @@
     "layer":"top",
     // "margin-bottom": 13,
     "margin-top": 12,
-    "margin-left": 300,
-    "margin-right": 300,
+    "margin-left": 250,
+    "margin-right": 250,
     "reload_style_on_change": true,
     "fixed-center": true,
 
