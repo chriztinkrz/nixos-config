@@ -3,7 +3,7 @@
     "height": 24,
     "spacing": 0,
     "layer":"top",
-    "margin-bottom": 13,
+    // "margin-bottom": 13,
     "margin-top": 12,
     "margin-left": 385,
     "margin-right": 385,
@@ -16,6 +16,7 @@
     ],
     "modules-center": [
         // "niri/workspaces",
+        "mango/workspaces",
         "hyprland/workspaces",
         "sway/workspaces",
         "clock",

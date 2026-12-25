@@ -29,17 +29,17 @@ hl.window_rule{
 hl.window_rule{
     name    = "foot-opacity",
     match   = { class = "foot" },
-    opacity = "0.70 override 0.70 override 0.70 override",
+    opacity = "0.75 override 0.75 override 0.75 override",
 }
 hl.window_rule{
     name    = "zed-opacity",
     match   = { class = "dev.zed.Zed" },
-    opacity = "0.80 override 0.80 override 0.80 override",
+    opacity = "0.75 override 0.75 override 0.75 override",
 }
 hl.window_rule{
     name    = "nautilus-opacity",
     match   = { class = "org.gnome.Nautilus" },
-    opacity = "0.70 override 0.70 override 0.70 override",
+    opacity = "0.75 override 0.75 override 0.75 override",
 }
 hl.window_rule{
     name            = "nautilus-width",
@@ -65,7 +65,7 @@ hl.window_rule{
 --[[ hl.window_rule{
     name    = "zathura opacity",
     match   = { class = "org.pwmt.zathura" },
-    opacity = "0.70 override 0.70 override 0.70 override",
+    opacity = "0.75 override 0.75 override 0.75 override",
 } ]]
 
 -- layer rules --

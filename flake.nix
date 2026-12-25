@@ -37,6 +37,10 @@
     nixpkgs-2605.url = "github:nixos/nixpkgs/nixos-26.05";
     ytm-player.url = "github:peternaame-boop/ytm-player";
     nixcraft.url = "github:Biaogo/nixcraft";
+    mangowm = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { ... }@inputs:

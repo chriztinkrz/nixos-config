@@ -9,6 +9,7 @@
     inputs.home-manager.nixosModules.home-manager
     inputs.nix-index-database.nixosModules.default
     # inputs.mikuPlymouth.nixosModules.default
+    inputs.mangowm.nixosModules.mango
   ];
 
   nixpkgs.overlays = [
