@@ -54,6 +54,4 @@ in
     ".zen".source = config.lib.file.mkOutOfStoreSymlink "${homeDir}/.config/zen";
   };
 
-  services.playerctld.enable = true;
-
 }
