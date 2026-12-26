@@ -22,7 +22,7 @@
       enable = true;
       user = "chriz";
     };
-    defaultSession = "hyprland";
+    defaultSession = "mango";
   };
 
   # cursor shi

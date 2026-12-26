@@ -1,66 +1,59 @@
+# Sway config (ported from MangoWM + existing Sway binds)
+
 set $mod Mod4
 set $alt Mod1
 
+# --- Output ---
 output eDP-1 resolution 1920x1080 position 1920,1080 scale 0.61
 
-font pango:monospace 8
+# --- Font ---
+font pango:Zalando Sans SemiExpanded 14
 
+# --- Startup ---
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 exec hyprlock --immediate
 exec ~/.config/hypr/scripts/startup_script.sh
 exec avizo-service
 exec wl-paste --watch cliphist store
+exec zen-beta
+exec vicinae server
+exec easyeffects --gapplication-service
+exec GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 nautilus
 
-# drag and resize windows with mouse ($mod + left/right click)
+# --- Input ---
+input type:keyboard {
+    xkb_layout us
+    repeat_rate 30
+    repeat_delay 300
+}
+
+input type:touchpad {
+    tap enabled
+    drag enabled
+    drag_lock enabled
+    # natural_scrolling enabled
+    middle_emulation enabled
+}
+
+input type:pointer {
+    # natural_scrolling disabled
+    accel_profile flat
+    pointer_accel -0.275
+}
+
+# --- Appearance & Gaps ---
+focus_wrapping no
+default_border pixel 10
+default_floating_border pixel 10
 floating_modifier $mod normal
+gaps inner 12
+gaps outer 12
 
-# --- rofi & vicinae ---
-bindsym $mod+grave exec ~/.config/rofi/scripts/wallpaper-rofi-2.sh
-bindsym $mod+space exec vicinae vicinae://launch/system/browse-apps
-bindsym $mod+$alt+space exec vicinae toggle
-bindsym $mod+Shift+grave exec vicinae vicinae://launch/@sovereign/store.vicinae.awww-switcher/wprandom
-bindsym Ctrl+$alt+s exec vicinae vicinae://launch/@rastsislaux/store.vicinae.pulseaudio/outputDevices
-bindsym $mod+Shift+b exec vicinae vicinae://launch/@Gelei/store.vicinae.bluetooth/devices
-bindsym $mod+Ctrl+Shift+b exec vicinae vicinae://extensions/Gelei/bluetooth/scan
-bindsym $mod+$alt+e exec vicinae vicinae://launch/files/search
-bindsym $mod+ctrl+v exec vicinae vicinae://launch/clipboard/history
-bindsym $mod+Shift+v exec vicinae vicinae://launch/core/search-emojis
+# Window rules (opacity/blur/animations are SwayFX-only; omitted in upstream Sway)
+for_window [app_id="foot"] border pixel 10
+for_window [app_id="zed"] border pixel 10
 
-# --- miscellaneous & screen recording ---
-bindsym $mod+l exec hyprlock
-bindsym $mod+n exec makoctl dismiss -a
-bindsym $mod+f5 exec gpu-screen-recorder -w screen -f 60 -fm cfr -k h264 -c mp4 -a $(pactl get-default-sink).monitor -o ~/Videos/gpu-screen-recorder/whatsapp_raw.mp4 & notify-send 'recording started'
-bindsym $mod+f4 exec "killall gpu-screen-recorder; notify-send 'recording stopped'; sleep 1 && ffmpeg -i ~/Videos/gpu-screen-recorder/whatsapp_raw.mp4 -c:v libx264 -profile:v main -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart ~/Videos/gpu-screen-recorder/$(date +%d.%m.%Y_%I:%M%p).mp4 && rm ~/Videos/gpu-screen-recorder/whatsapp_raw.mp4"
-bindsym $mod+Escape exec wlogout
-bindsym $mod+c exec fish -c toggle_effects
-bindsym Ctrl+f4 exec pkill wl
-
-# --- mouse controls (wlrctl / wl-kbptr) ---
-bindsym $mod+i exec wlrctl pointer move 0 -50
-bindsym $mod+u exec wlrctl pointer move 0 50
-bindsym $mod+o exec wlrctl pointer move -50 0
-bindsym $mod+p exec wlrctl pointer move 50 0
-bindsym $mod+h exec wlrctl pointer click left
-bindsym $mod+k exec wl-kbptr
-bindsym $mod+j exec wl-kbptr -o modes=floating,click -o mode_floating.source=detect
-bindsym $mod+semicolon exec "wl-kbptr && wlrctl pointer click left"
-
-# --- apps ---
-bindsym $mod+Return exec foot
-bindsym $mod+b exec zen-beta
-bindsym $mod+Ctrl+b exec zen-beta --private-window
-bindsym $mod+e exec nautilus --new-window
-
-# --- focus ---
-bindsym $alt+a focus left
-bindsym $alt+d focus right
-bindsym $alt+w focus up
-bindsym $alt+s focus down
-bindsym $mod+Shift+t focus mode_toggle
-bindsym $mod+a focus parent
-bindsym $mod+d focus child
-
-# --- workspaces ---
+# --- Workspaces ---
 set $ws1 "1"
 set $ws2 "2"
 set $ws3 "3"
@@ -72,7 +65,6 @@ set $ws8 "8"
 set $ws9 "9"
 set $ws10 "10"
 
-# switch to workspace
 bindsym $mod+1 workspace number $ws1
 bindsym $mod+2 workspace number $ws2
 bindsym $mod+3 workspace number $ws3
@@ -84,12 +76,10 @@ bindsym $mod+8 workspace number $ws8
 bindsym $mod+9 workspace number $ws9
 bindsym $mod+0 workspace number $ws10
 
-# relative workspace switch
 bindsym $mod+w workspace prev
 bindsym $mod+s workspace next
 bindsym $mod+Tab workspace back_and_forth
 
-# move focused container to workspace
 bindsym Ctrl+Shift+1 move container to workspace number $ws1
 bindsym Ctrl+Shift+2 move container to workspace number $ws2
 bindsym Ctrl+Shift+3 move container to workspace number $ws3
@@ -103,37 +93,85 @@ bindsym Ctrl+Shift+0 move container to workspace number $ws10
 bindsym $mod+Shift+w move container to workspace prev
 bindsym $mod+Shift+s move container to workspace next
 
-# --- move windows ---
+# --- Rofi & Vicinae ---
+bindsym $mod+grave exec ~/.config/rofi/scripts/wallpaper-rofi-2.sh
+# bindsym Ctrl+$alt+s exec ~/.config/rofi/scripts/select-audio.sh
+bindsym $mod+space exec vicinae vicinae://launch/system/browse-apps
+bindsym $mod+$alt+space exec vicinae toggle
+bindsym $mod+Shift+grave exec vicinae vicinae://launch/@sovereign/store.vicinae.awww-switcher/wprandom
+bindsym Ctrl+$alt+s exec vicinae vicinae://launch/@rastsislaux/store.vicinae.pulseaudio/outputDevices
+bindsym $mod+Shift+b exec vicinae vicinae://launch/@Gelei/store.vicinae.bluetooth/devices
+bindsym $mod+Ctrl+Shift+b exec vicinae vicinae://extensions/Gelei/bluetooth/scan
+bindsym $mod+$alt+e exec vicinae vicinae://launch/files/search
+bindsym $mod+Ctrl+v exec vicinae vicinae://launch/clipboard/history
+bindsym $mod+Shift+v exec vicinae vicinae://launch/core/search-emojis
+
+# --- Misc & Screen Recording ---
+bindsym $mod+l exec hyprlock
+bindsym $mod+n exec makoctl dismiss -a
+bindsym $mod+f5 exec gpu-screen-recorder -w screen -f 60 -fm cfr -k h264 -c mp4 -a $(pactl get-default-sink).monitor -o ~/Videos/gpu-screen-recorder/whatsapp_raw.mp4 & notify-send 'recording started'
+bindsym $mod+f4 exec "killall gpu-screen-recorder; notify-send 'recording stopped'; sleep 1 && ffmpeg -i ~/Videos/gpu-screen-recorder/whatsapp_raw.mp4 -c:v libx264 -profile:v main -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart ~/Videos/gpu-screen-recorder/$(date +%d.%m.%Y_%I:%M%p).mp4 && rm ~/Videos/gpu-screen-recorder/whatsapp_raw.mp4"
+bindsym $mod+Escape exec wlogout
+bindsym $mod+c exec fish -c toggle_effects
+bindsym Ctrl+f4 exec pkill wl
+
+# --- Keyboard Mouse Controls ---
+bindsym $mod+i exec wlrctl pointer move 0 -50
+bindsym $mod+u exec wlrctl pointer move 0 50
+bindsym $mod+o exec wlrctl pointer move -50 0
+bindsym $mod+p exec wlrctl pointer move 50 0
+bindsym $mod+h exec wlrctl pointer click left
+bindsym $mod+k exec wl-kbptr
+bindsym $mod+j exec wl-kbptr -o modes=floating,click -o mode_floating.source=detect
+bindsym $mod+semicolon exec "wl-kbptr && wlrctl pointer click left"
+
+# --- Apps ---
+bindsym $mod+Return exec foot
+bindsym $mod+b exec zen-beta
+bindsym $mod+Ctrl+b exec zen-beta --private-window
+bindsym $mod+e exec nautilus --new-window
+
+# --- Focus & Move ---
+bindsym $alt+a focus left
+bindsym $alt+d focus right
+bindsym $alt+w focus up
+bindsym $alt+s focus down
+bindsym $mod+Shift+t focus mode_toggle
+bindsym $mod+a focus parent
+bindsym $mod+d focus child
+
 bindsym Ctrl+Shift+a move left
 bindsym Ctrl+Shift+d move right
 bindsym Ctrl+Shift+w move up
 bindsym Ctrl+Shift+s move down
 
-# --- layout & window controls ---
+# --- Layout & Window Controls ---
 bindsym $mod+t floating toggle
 bindsym $mod+f fullscreen toggle
 bindsym Ctrl+Shift+z kill
 bindsym $mod+x split h
 bindsym $mod+v split v
+bindsym $mod+q layout toggle split tabbed stacking
+bindsym $mod+Shift+q focus parent; focus parent; layout splith
 
-# --- groups (tabbed containers in sway) ---
+# --- Groups / Containers ---
 bindsym $alt+Shift+w layout stacking
 bindsym $alt+Shift+e focus right
 bindsym $alt+Shift+q focus left
 bindsym $alt+Shift+d move right
 bindsym $alt+Shift+a move left
 
-# --- direct resizing (replaces scrolling colresize) ---
+# --- Resize ---
 bindsym $mod+Ctrl+d resize grow width 3 ppt
 bindsym $mod+Ctrl+a resize shrink width 3 ppt
 bindsym $mod+Ctrl+Shift+d resize grow height 3 ppt
 bindsym $mod+Ctrl+Shift+a resize shrink height 3 ppt
 
-# --- scratchpad ---
+# --- Scratchpad ---
 bindsym $alt+Shift+s scratchpad show
 bindsym $mod+$alt+Shift+s move scratchpad
 
-# --- audio, media & brightness ---
+# --- Audio, Media & Brightness ---
 bindsym --locked $alt+f2 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+ -l 1
 bindsym --locked $alt+f1 exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-
 bindsym --locked $alt+f3 exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
@@ -148,29 +186,16 @@ bindsym --locked Shift+f1 exec lightctl down 5
 bindsym --locked $alt+Shift+f2 exec lightctl up 1
 bindsym --locked $alt+Shift+f1 exec lightctl down 1
 
-# laptop hardware keys
 bindsym XF86AudioRaiseVolume exec volumectl -u up
 bindsym XF86AudioLowerVolume exec volumectl -u down
 bindsym XF86MonBrightnessUp exec lightctl up
 bindsym XF86MonBrightnessDown exec lightctl down
 
-# --- screenshots (grim + slurp + wl-copy) ---
+# --- Screenshots ---
 bindsym $mod+f8 exec grim - | wl-copy && notify-send "Output copied"
 bindsym $mod+f7 exec grim -g "$(slurp)" - | wl-copy && notify-send "Region copied"
 bindsym $mod+f6 exec swaymsg -t get_tree | jq -r '.. | select(.focused?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | grim -g - - | wl-copy && notify-send "Window copied"
 
-# --- appearance & gaps ---
-# gaps inner 16
-# gaps top -5
-
-# blur enable
-# corner_radius 7
-# default_border pixel 4
-
-# reload / restart sway
+# --- Reload / Restart ---
 bindsym $mod+r reload
 bindsym $mod+Shift+r restart
-
-focus_wrapping no
-default_border pixel 10
-default_floating_border pixel 10
