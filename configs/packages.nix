@@ -8,6 +8,7 @@
 
   # user packages which have programs option
   programs.gpu-screen-recorder.enable = true;
+  programs.asciiwm.enable = true;
   programs.zoxide = {
     enable = true;
     enableFishIntegration = true;

@@ -5,8 +5,8 @@
     "layer":"top",
     // "margin-bottom": 13,
     "margin-top": 12,
-    "margin-left": 250,
-    "margin-right": 250,
+    "margin-left": 275,
+    "margin-right": 275,
     "reload_style_on_change": true,
     "fixed-center": true,
 
@@ -15,7 +15,7 @@
         "custom/music",
     ],
     "modules-center": [
-        // "niri/workspaces",
+        "niri/workspaces",
         "mango/workspaces",
         "hyprland/workspaces",
         "sway/workspaces",

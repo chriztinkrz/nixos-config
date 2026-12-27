@@ -19,6 +19,13 @@ exec zen-beta
 exec vicinae server
 exec easyeffects --gapplication-service
 exec GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 nautilus
+exec pkill -f sway-auto-tab; sway-auto-tab
+
+
+# script
+workspace_layout default
+default_orientation horizontal
+exec_always pkill -f auto-tab.py; ~/.config/sway/auto-tab.py
 
 # --- Input ---
 input type:keyboard {

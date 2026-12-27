@@ -1,4 +1,3 @@
-
 //  input configuration //
 input {
     keyboard {
@@ -6,12 +5,12 @@ input {
             layout "us"; // Use the US keyboard layout
         };
         numlock; // Enable numlock on startup
-        repeat-delay 250
+        repeat-delay 300
         repeat-rate 30
     };
     mouse {
-    	accel-speed -0.15
-    	accel-profile "flat"
+        accel-speed -0.275
+        accel-profile "flat"
     }
     touchpad {
         accel-speed 0.25
@@ -25,20 +24,16 @@ input {
     // workspace-auto-back-and-forth; // Enable workspace back & forth switching
 };
 
-
-
 gestures {
-  hot-corners {
-  off
-  }
-  dnd-edge-view-scroll {
+    hot-corners {
+        off
+    }
+    dnd-edge-view-scroll {
         trigger-width 100
         max-speed 2000
         delay-ms 100
     }
 }
-
-
 
 //  output configuration //
 /- output "HDMI-A-1" {
@@ -47,11 +42,9 @@ gestures {
     focus-at-startup
 }
 output "eDP-1" {
-    mode "1920x1080@60.003";
-    scale 0.625;
+    mode "1920x1080@60.000";
+    scale 0.64;
 }
-
-
 
 //  startup applications  //
 spawn-at-startup "~/.config/hypr/scripts/startup_script.sh"
@@ -64,16 +57,15 @@ spawn-at-startup "avizo-service"
 spawn-sh-at-startup "input-remapper-control --command autoload"
 spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--pwl-pasterimary" "--watch" "cliphist" "store"
+spawn-at-startup "zen-beta"
+spawn-at-startup "vicinae" "server"
+spawn-at-startup "easyeffects" "--gapplication-service"
+spawn-sh-at-startup "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 nautilus"
 screenshot-path "~/Pictures/Screenshots/%d.%m.%Y %I:%M %p.png"
 // spawn-at-startup "qs" "-c" "noctalia-shell"
 
-
-
 //  keybindings //
 binds {
-
-
-
     // vicinae stuff //
     SUPER+V { spawn-sh "vicinae vicinae://launch/clipboard/history"; };
     SUPER+SHIFT+V { spawn-sh "vicinae vicinae://launch/core/search-emojis"; };
@@ -85,23 +77,28 @@ binds {
     SUPER+SHIFT+GRAVE { spawn-sh "vicinae vicinae://launch/@sovereign/store.vicinae.awww-switcher/wprandom"; };
     SUPER+ALT+E { spawn-sh "vicinae vicinae://launch/files/search"; };
 
-
-
     // rofi stuff
-    SUPER+SHIFT+C { spawn-sh "rofi -show calc -theme-str 'window { width: 15%; }' -theme-str 'listview {lines: 1;}'"; }; // preserved original as no hyprland counterpart was provided
+    SUPER+SHIFT+C { spawn-sh "rofi -show calc -theme-str 'window { width: 15%; }' -theme-str 'listview {lines: 1;}'"; };
     ALT+CONTROL+S { spawn-sh "~/.config/rofi/scripts/select-audio.sh"; };
     SUPER+GRAVE { spawn-sh "~/.config/rofi/scripts/wallpaper-rofi-2.sh"; };
 
-
-
-    // other stuff to escape quickshell
+    // miscellaneous & recording
     SUPER+L allow-when-locked=true { spawn "hyprlock"; };
     SUPER+N { spawn-sh "makoctl dismiss -a"; };
     SUPER+F5 { spawn-sh "gpu-screen-recorder -w screen -f 60 -fm cfr -k h264 -c mp4 -a $(pactl get-default-sink).monitor -o ~/Videos/gpu-screen-recorder/$(date +%d.%m.%Y_%I:%M%p).mp4 & notify-send 'recording started'"; };
     SUPER+F4 { spawn-sh "pkill -INT -f gpu-screen-recorder && notify-send 'recording stopped'"; };
-    ALT+F4 { spawn-sh "pkill steam"; };
+    // ALT+F4 { spawn-sh "pkill steam"; };
+    CTRL+F4 { spawn-sh "pkill wl"; };
 
-
+    // mouse controls (wlrctl / wl-kbptr)
+    SUPER+I { spawn-sh "wlrctl pointer move 0 -50"; };
+    SUPER+U { spawn-sh "wlrctl pointer move 0 50"; };
+    SUPER+O { spawn-sh "wlrctl pointer move -50 0"; };
+    SUPER+P { spawn-sh "wlrctl pointer move 50 0"; };
+    SUPER+H { spawn-sh "wlrctl pointer click left"; };
+    SUPER+K { spawn-sh "wl-kbptr"; };
+    SUPER+J { spawn-sh "wl-kbptr -o modes=floating,click -o mode_floating.source=detect"; };
+    SUPER+SEMICOLON { spawn-sh "wl-kbptr && wlrctl pointer click left"; };
 
     // applications //
     SUPER+RETURN hotkey-overlay-title="Open Terminal: foot" { spawn-sh "foot"; };
@@ -109,42 +106,34 @@ binds {
     SUPER+CTRL+B { spawn-sh "zen-beta --private-window"; };
     SUPER+E hotkey-overlay-title="File Manager: nautilus" { spawn-sh "nautilus --new-window"; };
 
-
-
     // brightness controls //
-    SHIFT+F2 allow-when-locked=true hotkey-overlay-title="increase_brightness" { spawn-sh "lightctl up" ; };
-    SHIFT+F1 allow-when-locked=true hotkey-overlay-title="decrease_brightness" { spawn-sh "lightctl down" ; };
-
-
+    SHIFT+F2 allow-when-locked=true hotkey-overlay-title="increase_brightness" { spawn-sh "lightctl up"; };
+    SHIFT+F1 allow-when-locked=true hotkey-overlay-title="decrease_brightness" { spawn-sh "lightctl down"; };
+    ALT+SHIFT+F2 allow-when-locked=true { spawn-sh "lightctl up 1"; };
+    ALT+SHIFT+F1 allow-when-locked=true { spawn-sh "lightctl down 1"; };
 
     // audio controls //
-    ALT+F2 allow-when-locked=true { spawn-sh "volumectl -u up"; };
-    ALT+F1 allow-when-locked=true { spawn-sh "volumectl -u down"; };
+    ALT+F2 allow-when-locked=true { spawn-sh "volumectl -u up 2"; };
+    ALT+F1 allow-when-locked=true { spawn-sh "volumectl -u down 2"; };
     ALT+F3 allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; };
+    ALT+F4 { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 100%"; };
     XF86AudioMicMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; };
     F1 allow-when-locked=true { spawn-sh "playerctl previous"; };
     F2 allow-when-locked=true { spawn-sh "playerctl play-pause"; };
     F3 allow-when-locked=true { spawn-sh "playerctl next"; };
 
-
-
-
     // window movement and focus //
     CTRL+SHIFT+Z { close-window; };
     SUPER+CTRL+SHIFT+W { consume-or-expel-window-right; };
     // SUPER+CTRL+SHIFT+Q { expel-window-from-column; };
-    SUPER+SHIFT+X { switch-focus-between-floating-and-tiling;};
+    SUPER+SHIFT+X { switch-focus-between-floating-and-tiling; };
     ALT+A { focus-column-left; };
     ALT+D { focus-column-right; };
     ALT+W { focus-window-up; };
     ALT+S { focus-window-down; };
-    // SUPER+SHIFT+LEFT { move-column-left; };
     CTRL+SHIFT+A { move-column-left; };
-    // SUPER+SHIFT+RIGHT { move-column-right; };
     CTRL+SHIFT+D { move-column-right; };
-    // SUPER+SHIFT+UP { move-window-up; };
     CTRL+SHIFT+W { move-window-up; };
-    // SUPER+SHIFT+DOWN { move-window-down; };
     CTRL+SHIFT+S { move-window-down; };
     SUPER+A { focus-column-first; };
     SUPER+D { focus-column-last; };
@@ -162,8 +151,6 @@ binds {
     SUPER+CTRL+SHIFT+Z { switch-preset-column-width; };
     ALT+TAB { focus-window-previous; };
 
-
-
     // workspace switching //
     SUPER+W { focus-workspace-up; };
     SUPER+S { focus-workspace-down; };
@@ -178,9 +165,8 @@ binds {
     SUPER+7 { focus-workspace 7; };
     SUPER+8 { focus-workspace 8; };
     SUPER+9 { focus-workspace 9; };
+    SUPER+0 { focus-workspace 10; };
     SUPER+TAB { focus-workspace-previous; };
-
-
 
     // workspace moving //
     CTRL+SHIFT+1 { move-column-to-workspace 1; };
@@ -192,10 +178,9 @@ binds {
     CTRL+SHIFT+7 { move-column-to-workspace 7; };
     CTRL+SHIFT+8 { move-column-to-workspace 8; };
     CTRL+SHIFT+9 { move-column-to-workspace 9; };
+    CTRL+SHIFT+0 { move-column-to-workspace 10; };
     SUPER+SHIFT+S { move-column-to-workspace-down; };
     SUPER+SHIFT+W { move-column-to-workspace-up; };
-
-
 
     // layout controls //
     SUPER+CTRL+X { expand-column-to-available-width; };
@@ -211,40 +196,34 @@ binds {
     ALT+SHIFT+S repeat=false { toggle-overview; };
     SUPER+CTRL+Z { spawn "~/.config/niri/scripts/fit_all.sh"; };
 
-
-
     // screenshots //
     SUPER+F7 { screenshot; };
     SUPER+F6 { screenshot-window; };
     SUPER+F8 { screenshot-screen; };
-
-
 
     // exit / power //
     CTRL+ALT+DELETE { quit; };
     SUPER+Q { power-off-monitors; };
 }
 
-
-
-
 // layout settings //
 overview {
-	zoom 0.3333
-	backdrop-color "#141414"
+    zoom 0.3333
+    backdrop-color "#141414"
 }
 layout {
-    gaps 15; // Gap between windows
+    gaps 12; // Gap between windows (from MangoWM)
     center-focused-column "never";
     background-color "transparent"
     preset-column-widths {
-        proportion 0.3333;
+        proportion 0.33;
         proportion 0.5;
-        proportion 0.6667; };
+        proportion 0.66;
+    };
     focus-ring {
         width 3;
-    //    active-color "#C0C0C0";
-    //     inactive-color "#a7b3e5";
+        // active-color "#C0C0C0";
+        // inactive-color "#a7b3e5";
     };
     shadow {
         softness 30;
@@ -252,25 +231,22 @@ layout {
         offset x=0 y=5;
         color "#0007";
     };
-     default-column-width { proportion 0.3333; }
-  tab-indicator {
+    default-column-width { proportion 0.33; }
+    tab-indicator {
         place-within-column
         width 5
     };
     always-center-single-column
 };
 
-
-
 //  animation settings //
 animations {
-slowdown 1.3
-window-resize {
+    window-resize {
         spring damping-ratio=0.7 stiffness=37 epsilon=0.0001
     }
     screenshot-ui-open {
-    duration-ms 800
-    curve "ease-out-expo"
+        duration-ms 800
+        curve "ease-out-expo"
     }
     overview-open-close {
         spring damping-ratio=0.77 stiffness=85 epsilon=0.0001
@@ -282,7 +258,7 @@ window-resize {
         spring damping-ratio=0.82 stiffness=165 epsilon=0.0001
     }
     horizontal-view-movement {
-         spring damping-ratio=0.75 stiffness=45 epsilon=0.0001
+        spring damping-ratio=0.75 stiffness=45 epsilon=0.0001
     }
     window-open {
         duration-ms 950
@@ -306,47 +282,52 @@ window-resize {
         }"
     }
     window-close {
-      duration-ms 785
-      curve "linear"
-      custom-shader r"
-        vec4 fall_and_rotate(vec3 coords_geo, vec3 size_geo) {
-          float progress = niri_clamped_progress * niri_clamped_progress;
-          vec2 coords = (coords_geo.xy - vec2(0.5, 1.0)) * size_geo.xy;
-          coords.y -= progress * 1440.0;
-          float random = (niri_random_seed - 0.5) / 2.0;
-          random = sign(random) - random;
-          float max_angle = 0.5 * random;
-          float angle = progress * max_angle;
-          mat2 rotate = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
-          coords = rotate * coords;
-          coords_geo = vec3(coords / size_geo.xy + vec2(0.5, 1.0), 1.0);
-          vec3 coords_tex = niri_geo_to_tex * coords_geo;
-          vec4 color = texture2D(niri_tex, coords_tex.st);
-          color.a *= (1.0 - progress);
+        duration-ms 785
+        curve "linear"
+        custom-shader r"
+            vec4 fall_and_rotate(vec3 coords_geo, vec3 size_geo) {
+                float progress = niri_clamped_progress * niri_clamped_progress;
+                vec2 coords = (coords_geo.xy - vec2(0.5, 1.0)) * size_geo.xy;
+                coords.y -= progress * 1440.0;
+                float random = (niri_random_seed - 0.5) / 2.0;
+                random = sign(random) - random;
+                float max_angle = 0.5 * random;
+                float angle = progress * max_angle;
+                mat2 rotate = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+                coords = rotate * coords;
+                coords_geo = vec3(coords / size_geo.xy + vec2(0.5, 1.0), 1.0);
+                vec3 coords_tex = niri_geo_to_tex * coords_geo;
+                vec4 color = texture2D(niri_tex, coords_tex.st);
+                color.a *= (1.0 - progress);
 
-          return color;
-        }
-        vec4 close_color(vec3 coords_geo, vec3 size_geo) {
-          return fall_and_rotate(coords_geo, size_geo);
-        }
-      "
+                return color;
+            }
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                return fall_and_rotate(coords_geo, size_geo);
+            }
+        "
     }
 }
 
-
-
 //  window rules  //
 window-rule {
-    geometry-corner-radius 4;
+    geometry-corner-radius 10; // From MangoWM border_radius=10
     clip-to-geometry true;
 }
 window-rule {
     match app-id="foot"
+    match app-id="zed"
+    opacity 0.75
+    background-effect {
+        blur true
+    }
+}
+window-rule {
     match app-id="Alacritty"
     match app-id="kitty"
     opacity 0.8
     background-effect {
-      blur true
+        blur true
     }
 }
 window-rule {
@@ -354,7 +335,7 @@ window-rule {
     match app-id="org.gnome.Calculator"
     default-column-width { proportion 0.18; };
     background-effect {
-      blur true
+        blur true
     }
 }
 window-rule {
@@ -405,15 +386,9 @@ window-rule {
 
 // noctalia wallpaper in overview //
 layer-rule {
-  match namespace="^noctalia-overview*"
-  place-within-backdrop true
+    match namespace="^noctalia-overview*"
+    place-within-backdrop true
 }
-
-// swww wallpaper in overview //
-// layer-rule {
-    // match namespace="swww-daemon"
-    // place-within-backdrop true
-// }
 
 // blurred swww wallpaper in overview
 layer-rule {
@@ -438,15 +413,14 @@ environment {
     QT_QPA_PLATFORMTHEME "qt6ct"
 };
 
-
-
 // miscellaneous //
 hotkey-overlay {
     skip-at-startup;
 };
 recent-windows {
     previews {
-        max-scale 0.33; }
+        max-scale 0.33;
+    }
     debounce-ms 3000
     open-delay-ms 200
     highlight {
