@@ -284,7 +284,8 @@
       virtualenv
     ]))
   android-studio
-  inputs.woomer.packages.${system}.default
+  inputs.woomer.packages.${stdenv.hostPlatform.system}.default
+  watson
 
   ]++ (import ./legacy_launcher/legacy_launcher.nix { inherit pkgs; });
 }
