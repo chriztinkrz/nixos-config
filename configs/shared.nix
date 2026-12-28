@@ -10,7 +10,6 @@
     inputs.nix-index-database.nixosModules.default
     # inputs.mikuPlymouth.nixosModules.default
     inputs.mangowm.nixosModules.mango
-    inputs.asciiwm.nixosModules.default
   ];
 
   nixpkgs.overlays = [

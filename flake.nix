@@ -41,6 +41,7 @@
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    woomer.url = "github:coffeeispower/woomer";
   };
 
   outputs = { ... }@inputs:
