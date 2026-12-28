@@ -17,5 +17,13 @@
     }))
   ];
 
+  hardware.graphics = {
+    enable = true;
+    extraPackages = with pkgs; [
+      intel-media-driver
+      vpl-gpu-rt # optional, helpful for QSV/media stacks
+    ];
+  };
+
   boot.kernelModules = [ "8821ce" ];
 }
