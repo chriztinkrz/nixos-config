@@ -286,6 +286,7 @@
   android-studio
   inputs.woomer.packages.${stdenv.hostPlatform.system}.default
   watson
+  hyprmag
 
   ]++ (import ./legacy_launcher/legacy_launcher.nix { inherit pkgs; });
 }
