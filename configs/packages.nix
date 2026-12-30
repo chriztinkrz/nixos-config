@@ -8,6 +8,7 @@
 
   # user packages which have programs option
   programs.gpu-screen-recorder.enable = true;
+  programs.dux-shell.enable = true;
   programs.zoxide = {
     enable = true;
     enableFishIntegration = true;
@@ -284,9 +285,9 @@
       virtualenv
     ]))
   android-studio
-  inputs.woomer.packages.${stdenv.hostPlatform.system}.default
   watson
   hyprmag
+  # inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
 
   ]++ (import ./legacy_launcher/legacy_launcher.nix { inherit pkgs; });
 }

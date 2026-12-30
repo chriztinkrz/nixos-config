@@ -228,3 +228,4 @@ balcony_girl.jpg
 balcony_girl_2.jpg
 spaceship.png
 columbina.jpg
+mountain_lake.jpg
