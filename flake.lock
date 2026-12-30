@@ -96,6 +96,26 @@
         "type": "github"
       }
     },
+    "hyprland-contrib": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798543979,
+        "narHash": "sha256-o4VRByS5OuuGRsauSEmZ3wBA/xotsixViSCAw7JqEeI=",
+        "owner": "hyprwm",
+        "repo": "contrib",
+        "rev": "30a5dd3e9c99c4e79cd2df66bd903b7403fdcd37",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hyprwm",
+        "repo": "contrib",
+        "type": "github"
+      }
+    },
     "mac-style-plymouth": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -271,29 +291,10 @@
         "type": "github"
       }
     },
-    "noctalia": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798462309,
-        "narHash": "sha256-HdhyYSxLeT6eNTXZYVec0yK1mMUg0WnhlzJ4uCCqTj8=",
-        "owner": "noctalia-dev",
-        "repo": "noctalia",
-        "rev": "1da7c408fbd34a815b65dc43bbe3d7e399c6338e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "noctalia",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "hyprland-contrib": "hyprland-contrib",
         "mac-style-plymouth": "mac-style-plymouth",
         "mangowm": "mangowm",
         "nix-flatpak": "nix-flatpak",
@@ -301,7 +302,6 @@
         "nixcraft": "nixcraft",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-2605": "nixpkgs-2605",
-        "noctalia": "noctalia",
         "silentSDDM": "silentSDDM",
         "ytm-player": "ytm-player",
         "zen-browser": "zen-browser"

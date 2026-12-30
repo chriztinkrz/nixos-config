@@ -287,7 +287,7 @@
   android-studio
   watson
   hyprmag
-  # inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+  swayosd
 
   ]++ (import ./legacy_launcher/legacy_launcher.nix { inherit pkgs; });
 }

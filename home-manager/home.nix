@@ -55,5 +55,6 @@ in
   };
 
   services.playerctld.enable = true;
+  services.swayosd.enable = true;
 
 }
