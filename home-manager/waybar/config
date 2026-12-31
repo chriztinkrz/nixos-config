@@ -15,6 +15,7 @@
         "custom/music",
     ],
     "modules-center": [
+        "umbriel/workspaces",
         "niri/workspaces",
         "mango/workspaces",
         "hyprland/workspaces",

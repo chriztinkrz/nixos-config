@@ -44,6 +44,7 @@ in
     "wl-kbptr".source = config.lib.file.mkOutOfStoreSymlink "${configDirectory}/wl-kbptr";
     "ytm-player/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${configDirectory}/ytm-player/config.toml";
     "ytm-player/keymap.toml".source = config.lib.file.mkOutOfStoreSymlink "${configDirectory}/ytm-player/keymap.toml";
+    "umbriel".source = config.lib.file.mkOutOfStoreSymlink "${configDirectory}/umbriel";
   };
 
   home.file = {

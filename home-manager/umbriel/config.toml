@@ -1,0 +1,337 @@
+[include.optional]
+files = [
+  "~/.cache/hellwal/umbriel.toml",
+]
+
+[general]
+autostart = [
+  "zen-beta",
+  "sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DBUS_SESSION_BUS_ADDRESS && waybar &'",
+  "~/.config/hypr/scripts/startup_script.sh",
+  "vicinae server",
+  "avizo-service",
+  "easyeffects --gapplication-service",
+  "wl-paste --watch cliphist store",
+  "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 nautilus",
+]
+focus_on_activate = true
+
+[output.eDP-1]
+mode = "1920x1080@60"
+position = [0, 0]
+scale = 0.88
+
+[output.eDP-1.layout]
+mode = "master"
+
+[appearance]
+corner_radius = 8
+opaque_fullscreen = true
+
+[appearance.blur]
+enabled = true
+passes = 2
+radius = 3
+noise = 0.25
+brightness = 0.85
+contrast = 0.95
+saturation = 1.2
+optimized = false
+
+[appearance.shadow]
+enabled = false
+softness = 15
+offset_x = 0
+offset_y = 0
+
+[appearance.tab_bar]
+font = "Zalando Sans SemiExpanded 14"
+
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+style = "slide"
+
+[animation.windows_out]
+enabled = true
+style = "slide"
+
+[animation.windows_move]
+enabled = true
+
+[animation.workspaces]
+enabled = true
+style = "slide"
+
+[animation.layers]
+enabled = true
+duration_ms = 500
+
+[layout]
+mode = "master"
+#gap = 18
+extent_presets = [0.33, 0.5, 0.66]
+
+[layout.struts]
+#left = 18
+#right = 18
+#top = 12
+#bottom = 12
+
+[layout.master]
+new_becomes_master = false
+default_width_fraction = 0.5
+position = "left"
+
+[layout.scrolling]
+default_extent_fraction = 0.33
+center_focused = "never"
+
+[layout.tabs]
+default_display = "tabbed"
+
+[overview]
+shortcut_keys = "JKL;FDSAHGPOIUQWER"
+
+[hot_corners.top_left]
+enabled = true
+
+[input.cursor]
+size = 24
+
+[input.keyboard]
+repeat_rate = 30
+repeat_delay = 300
+layout = "us"
+
+[input.touchpad]
+enabled = true
+tap = true
+tap_and_drag = true
+drag_lock = "sticky"
+natural_scroll = true
+accel_profile = "adaptive"
+sensitivity = 0.4
+
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+
+[input.touchpad.gestures.three_finger]
+down = "workspaces"
+up = "workspaces"
+
+[input.mouse]
+natural_scroll = false
+accel_profile = "adaptive"
+sensitivity = -0.275
+
+[workspaces]
+back_and_forth = true
+
+[[workspace]]
+index = 1
+layout = { mode = "master" }
+
+[[workspace]]
+index = 2
+layout = { mode = "master" }
+
+[[workspace]]
+index = 3
+layout = { mode = "master" }
+
+[[workspace]]
+index = 4
+layout = { mode = "master" }
+
+[[workspace]]
+index = 5
+layout = { mode = "master" }
+
+[[workspace]]
+index = 6
+layout = { mode = "master" }
+
+[[workspace]]
+index = 7
+layout = { mode = "master" }
+
+[[workspace]]
+index = 8
+layout = { mode = "master" }
+
+[[workspace]]
+index = 9
+layout = { mode = "master" }
+
+[[window_rule]]
+match.app_id = "^foot$"
+opacity = 0.75
+
+[[window_rule]]
+match.app_id = "^zed$"
+opacity = 0.75
+
+[[window_rule]]
+match.app_id = "^org\\.gnome\\.Nautilus$"
+default_scrolling_extent = 0.18
+
+[[layer_rule]]
+match.namespace = "^(selection|logout_dialog)$"
+blur = false
+
+[[layer_rule]]
+match.namespace = "^hyprmag$"
+blur = false
+
+[keybinds]
+# Reload & layout
+"Mod+R" = "config-reload"
+"Mod+Q" = "workspace-set-layout toggle scrolling master"
+
+# Rofi & Vicinae
+"Mod+grave" = "spawn ~/.config/rofi/scripts/wallpaper-rofi-2.sh"
+"Mod+Space" = "spawn vicinae vicinae://launch/system/browse-apps"
+"Mod+Alt+Space" = "spawn vicinae toggle"
+"Mod+Shift+grave" = "spawn vicinae vicinae://launch/@sovereign/store.vicinae.awww-switcher/wprandom"
+"Ctrl+Alt+S" = "spawn vicinae vicinae://launch/@rastsislaux/store.vicinae.pulseaudio/outputDevices"
+"Mod+Shift+B" = "spawn vicinae vicinae://launch/@Gelei/store.vicinae.bluetooth/devices"
+"Mod+Ctrl+Shift+B" = "spawn vicinae vicinae://extensions/Gelei/bluetooth/scan"
+"Mod+Alt+E" = "spawn vicinae vicinae://launch/files/search"
+"Mod+V" = "spawn vicinae vicinae://launch/clipboard/history"
+"Mod+Shift+V" = "spawn vicinae vicinae://launch/core/search-emojis"
+
+# Miscellaneous
+"Mod+L" = { action = "spawn hyprlock", allow_when_locked = true }
+"Mod+N" = "spawn makoctl dismiss -a"
+"Mod+Escape" = "spawn wlogout"
+"Mod+C" = "spawn fish -c toggle_effects"
+"Ctrl+F4" = "spawn pkill wl"
+"Print" = { action = "spawn fish -c start-rec", allow_when_locked = true }
+"Scroll_Lock" = { action = "spawn fish -c stop-rec", allow_when_locked = true }
+
+# Pointer controls (wlrctl / wl-kbptr)
+"Mod+I" = "spawn wlrctl pointer move 0 -50"
+"Mod+U" = "spawn wlrctl pointer move 0 50"
+"Mod+O" = "spawn wlrctl pointer move -50 0"
+"Mod+P" = "spawn wlrctl pointer move 50 0"
+"Mod+H" = "spawn wlrctl pointer click left"
+"Mod+K" = "spawn wl-kbptr"
+"Mod+J" = "spawn wl-kbptr -o modes=floating,click -o mode_floating.source=detect"
+"Mod+semicolon" = "spawn sh -c \"wl-kbptr && wlrctl pointer click left\""
+
+# Apps
+"Mod+Return" = "spawn foot"
+"Mod+B" = "spawn zen-beta"
+"Mod+Ctrl+B" = "spawn zen-beta --private-window"
+"Mod+E" = "spawn nautilus --new-window"
+
+# Focus
+"Alt+A" = "window-focus-left"
+"Alt+D" = "window-focus-right"
+"Alt+W" = "window-focus-up"
+"Alt+S" = "window-focus-down"
+"Alt+Tab" = "window-focus-next"
+"Mod+A" = "column-focus-first"
+"Mod+D" = "column-focus-last"
+
+# Workspaces (1-9, 0 -> 10)
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+0" = "workspace-switch --index 10"
+
+# Relative workspace switch
+"Mod+W" = "workspace-previous"
+"Mod+S" = "workspace-next"
+"Mod+Tab" = "workspace-focus-last"
+
+# Move window to workspace
+"Ctrl+Shift+1" = "window-move-to-workspace --index 1"
+"Ctrl+Shift+2" = "window-move-to-workspace --index 2"
+"Ctrl+Shift+3" = "window-move-to-workspace --index 3"
+"Ctrl+Shift+4" = "window-move-to-workspace --index 4"
+"Ctrl+Shift+5" = "window-move-to-workspace --index 5"
+"Ctrl+Shift+6" = "window-move-to-workspace --index 6"
+"Ctrl+Shift+7" = "window-move-to-workspace --index 7"
+"Ctrl+Shift+8" = "window-move-to-workspace --index 8"
+"Ctrl+Shift+9" = "window-move-to-workspace --index 9"
+"Ctrl+Shift+0" = "window-move-to-workspace --index 10"
+"Mod+Shift+W" = "window-move-to-workspace-previous"
+"Mod+Shift+S" = "window-move-to-workspace-next"
+"Mod+Alt+W" = "window-move-to-workspace-previous"
+"Mod+Alt+S" = "window-move-to-workspace-next"
+
+# Swap windows
+"Ctrl+Shift+A" = "window-swap-left"
+"Ctrl+Shift+D" = "window-swap-right"
+"Ctrl+Shift+W" = "window-swap-up"
+"Ctrl+Shift+S" = "window-swap-down"
+"Mod+Ctrl+Shift+Q" = "window-swap-left"
+
+# Window / layout state & tab groups
+"Mod+T" = "window-toggle-floating"
+"Mod+F" = "window-toggle-fullscreen"
+"Alt+grave" = "overview-toggle"
+"Ctrl+Shift+Z" = "window-close"
+"Alt+Shift+F" = "column-focus-tab-next"
+"Alt+Shift+A" = "column-focus-tab-previous"
+"Mod+Shift+T" = "column-toggle-tabbed"
+
+# Proportion & resize
+"Mod+Ctrl+Shift+Z" = "window-cycle-primary-extent"
+"Mod+Ctrl+Shift+X" = "window-set-primary-extent 1.0"
+"Mod+Ctrl+D" = "window-modify-width-right 0.05"
+"Mod+Ctrl+A" = "window-modify-width-right -0.05"
+"Mod+Ctrl+Z" = "window-set-primary-extent 0.33"
+"Mod+Ctrl+X" = "window-set-primary-extent 0.50"
+"Mod+Ctrl+C" = "window-set-primary-extent 0.66"
+
+# Mouse drag/resize
+"Mod+Ctrl+MouseLeft" = "window-move-drag"
+"Mod+Ctrl+MouseRight" = "window-resize-drag"
+
+# Scratchpad & minimize
+"Mod+Ctrl+Space" = "scratchpad-toggle"
+"Mod+Alt+Shift+Space" = "window-minimize"
+"Mod+Alt+Shift+Ctrl+Space" = "window-restore-minimized"
+
+# Audio / brightness / media
+"Alt+F2" = { action = "spawn swayosd-client --output-volume 2", allow_when_locked = true }
+"Alt+F1" = { action = "spawn swayosd-client --output-volume -2", allow_when_locked = true }
+"Alt+F3" = { action = "spawn swayosd-client --output-volume mute-toggle", allow_when_locked = true }
+"Alt+F4" = "spawn sh -c 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 100% && volume-notify'"
+"F2" = { action = "spawn swayosd-client --playerctl play-pause", allow_when_locked = true }
+"F1" = { action = "spawn swayosd-client --playerctl previous", allow_when_locked = true }
+"F3" = { action = "spawn swayosd-client --playerctl next", allow_when_locked = true }
+"Shift+F2" = { action = "spawn swayosd-client --brightness +5", allow_when_locked = true }
+"Shift+F1" = { action = "spawn swayosd-client --brightness -5", allow_when_locked = true }
+"Alt+Shift+F2" = { action = "spawn swayosd-client --brightness +1", allow_when_locked = true }
+"Alt+Shift+F1" = { action = "spawn swayosd-client --brightness -1", allow_when_locked = true }
+
+"XF86AudioRaiseVolume" = "spawn volumectl -u up"
+"XF86AudioLowerVolume" = "spawn volumectl -u down"
+"XF86MonBrightnessUp" = "spawn lightctl up"
+"XF86MonBrightnessDown" = "spawn lightctl down"
+
+# Zoom & screenshots (native Umbriel actions + external tools)
+"Mod+F2" = "zoom-in"
+"Mod+F1" = "zoom-out"
+"Mod+F3" = "zoom-reset"
+"Alt+Shift+Space" = "spawn hyprmag -s 2.5 -r 200"
+"Mod+F8" = { action = "spawn hypr-screenshot output", allow_when_locked = true }
+"Mod+F7" = { action = "spawn hypr-screenshot region", allow_when_locked = true }
+"Mod+F6" = "spawn hypr-screenshot window"
+
+# Study tracking
+"Mod+Alt+F" = "spawn sh -c 'watson start study && notify-send \"WATSON\" \"study start\"'"
+"Mod+Alt+D" = "spawn sh -c 'watson stop && notify-send \"WATSON\" \"study stop\"'"
