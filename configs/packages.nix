@@ -27,7 +27,6 @@
     wrapperFeatures.gtk = true;
   };
   programs.hyprlock.enable = true;
-  programs.waybar.enable = true;
   # programs.steam.enable = true;
   programs.nix-index-database.comma.enable = true;
   services.qbittorrent.enable = true; # small exception 👍🏻
@@ -288,6 +287,7 @@
   watson
   hyprmag
   swayosd
+  waybar
 
   ]++ (import ./legacy_launcher/legacy_launcher.nix { inherit pkgs; });
 }

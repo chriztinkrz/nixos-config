@@ -139,12 +139,12 @@
 },
 
 "custom/music": {
-    "exec": "~/.config/waybar/scripts/music.sh",
-    "return-type": "json",
+    "exec": "sh -c 'while true; do t=$(playerctl metadata --format \"{{title}}\" 2>/dev/null); s=$(playerctl status 2>/dev/null); if [ -z \"$t\" ] || [ \"$s\" = \"Stopped\" ] || [ -z \"$s\" ]; then echo \"nothing playing.\"; else echo \"$t\"; fi; playerctl --follow metadata --format \"{{title}}\" 2>/dev/null | while IFS= read -r line; do if [ -z \"$line\" ]; then echo \"nothing playing.\"; else echo \"$line\"; fi; done; sleep 2; done'",
     "max-length": 27,
+    "min-length": 27,
     "format": "{}",
     "on-click": "playerctl play-pause",
-    "tooltip": false,
+    "tooltip": false
 },
 "mpris": {
     "format": "{title}",

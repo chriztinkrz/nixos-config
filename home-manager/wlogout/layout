@@ -5,7 +5,7 @@
 }
 {
     "label" : "logout",
-    "action" : "pkill hyprland",
+    "action" : "pkill mango",
     "keybind" : "e"
 }
 {
