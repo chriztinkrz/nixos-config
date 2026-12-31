@@ -20,6 +20,7 @@ focus_on_activate = true
 mode = "1920x1080@60"
 position = [0, 0]
 scale = 0.88
+workspaces = 9
 
 [output.eDP-1.layout]
 mode = "master"
@@ -46,6 +47,8 @@ offset_y = 0
 
 [appearance.tab_bar]
 font = "Zalando Sans SemiExpanded 14"
+visible = true
+hide_when_single = true
 
 [animation]
 enabled = true
@@ -77,7 +80,7 @@ extent_presets = [0.33, 0.5, 0.66]
 [layout.struts]
 #left = 18
 #right = 18
-#top = 12
+top = 6
 #bottom = 12
 
 [layout.master]
@@ -100,11 +103,19 @@ enabled = true
 
 [input.cursor]
 size = 24
+follows_focus = true
+warp_on_open = true
+hide_when_typing = true
 
 [input.keyboard]
 repeat_rate = 30
 repeat_delay = 300
 layout = "us"
+
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = true
+refocus_raises = true
 
 [input.touchpad]
 enabled = true
@@ -125,7 +136,7 @@ up = "workspaces"
 
 [input.mouse]
 natural_scroll = false
-accel_profile = "adaptive"
+accel_profile = "flat"
 sensitivity = -0.275
 
 [workspaces]

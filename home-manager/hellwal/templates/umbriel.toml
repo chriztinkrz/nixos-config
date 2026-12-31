@@ -1,0 +1,48 @@
+[colors]
+background = "#%%background.hex%%FF"
+backdrop = "#%%background.hex%%CC"
+text_primary = "#%%foreground.hex%%FF"
+text_muted = "#%%color8.hex%%FF"
+accent_primary = "#%%color7.hex%%FF"
+accent_secondary = "#%%color4.hex%%FF"
+error = "#AD401FFF"
+warning = "#%%color3.hex%%FF"
+shadow = "#%%background.hex%%99"
+insert_hint = "#%%color7.hex%%80"
+
+[colors.border]
+focused = "#%%color7.hex%%FF"
+unfocused = "#%%color1.hex%%FF"
+outer = "#%%color3.hex%%FF"
+
+[colors.tab_bar]
+background = "#%%color3.hex%%FF"
+text = "#%%color15.hex%%FF"
+active = "#%%color7.hex%%FF"
+active_text = "#%%color1.hex%%FF"
+active_unfocused = "#%%color2.hex%%FF"
+active_unfocused_text = "#%%color15.hex%%FF"
+urgent = "#AD401FFF"
+urgent_text = "#%%foreground.hex%%FF"
+tab_gap = "#%%background.hex%%FF"
+
+[colors.title_bar]
+background = "#%%color3.hex%%FF"
+background_unfocused = "#%%color2.hex%%FF"
+text = "#%%color15.hex%%FF"
+text_unfocused = "#%%color8.hex%%FF"
+close = "#AD401FFF"
+close_glyph = "#%%foreground.hex%%FF"
+close_glyph_hover = "#%%foreground.hex%%FF"
+maximize = "#%%color4.hex%%FF"
+maximize_glyph = "#%%foreground.hex%%FF"
+maximize_glyph_hover = "#%%foreground.hex%%FF"
+minimize = "#%%color3.hex%%FF"
+minimize_glyph = "#%%foreground.hex%%FF"
+minimize_glyph_hover = "#%%foreground.hex%%FF"
+
+[colors.overview]
+background_tint = "#%%background.hex%%99"
+workspace_background = "#%%color0.hex%%CC"
+badge = "#%%color7.hex%%FF"
+shadow = "#%%background.hex%%99"
