@@ -8,7 +8,7 @@
 
   # user packages which have programs option
   programs.gpu-screen-recorder.enable = true;
-  programs.dux-shell.enable = true;
+  # programs.dux-shell.enable = true;
   programs.zoxide = {
     enable = true;
     enableFishIntegration = true;

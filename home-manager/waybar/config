@@ -139,17 +139,13 @@
 },
 
 "custom/music": {
-    "exec": "playerctl metadata --format '{{title}}' 2>/dev/null || echo 'nothing playing.'",
-    "interval": 3,
+    "exec": "~/.config/waybar/scripts/music.sh",
+    "return-type": "json",
     "max-length": 27,
-    "min-length": 27,
     "format": "{}",
     "on-click": "playerctl play-pause",
     "tooltip": false,
-    "on-scroll-up": "hyprctl dispatch focusworkspaceoncurrentmonitor r-1",
-    "on-scroll-down": "hyprctl dispatch focusworkspaceoncurrentmonitor r+1",
 },
-
 "mpris": {
     "format": "{title}",
     "format-paused": "<i>▶ {title}</i>",
