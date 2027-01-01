@@ -228,9 +228,6 @@ match.namespace = "^hyprmag$"
 blur = false
 
 [keybinds]
-# Reload & layout
-"Mod+R" = "config-reload"
-"Mod+Q" = "workspace-set-layout toggle scrolling master stacking"
 
 # Rofi & Vicinae
 "Mod+grave" = "spawn ~/.config/rofi/scripts/wallpaper-rofi-2.sh"
@@ -322,6 +319,7 @@ blur = false
 # Window / layout state & tab groups
 "Mod+T" = "window-toggle-floating"
 "Mod+F" = "window-toggle-fullscreen"
+"Mod+Q" = "workspace-set-layout toggle scrolling master stacking"
 "Alt+shift+tab" = "overview-toggle"
 "Ctrl+Shift+Z" = "window-close"
 "Alt+Shift+F" = "column-focus-tab-next"
@@ -378,3 +376,23 @@ blur = false
 # Study tracking
 "Mod+Alt+F" = "spawn sh -c 'watson start study && notify-send \"WATSON\" \"study start\"'"
 "Mod+Alt+D" = "spawn sh -c 'watson stop && notify-send \"WATSON\" \"study stop\"'"
+
+## window rules ##
+
+[[window_rule]]
+match = { app_id = ["^dev\\.zed\\.Zed$"] }
+opacity = 0.75
+blur = true
+blur_ignore_alpha = 0.15
+
+[[window_rule]]
+match = { app_id = ["^foot$"] }
+opacity = 0.7
+blur = true
+blur_ignore_alpha = 0.15
+
+[[window_rule]]
+match = { app_id = ["^org\\.gnome\\.Nautilus$"] }
+opacity = 0.8
+blur = true
+blur_ignore_alpha = 0.15

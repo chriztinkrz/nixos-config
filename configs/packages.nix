@@ -183,7 +183,6 @@
   # normal packages
   xdg-desktop-portal-gnome
   xdg-desktop-portal-gtk
-  nautilus
   awww
   playerctl
   ffmpegthumbnailer
