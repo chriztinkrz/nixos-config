@@ -310,6 +310,8 @@ layout = { mode = "master" }
 "Alt+Shift+W" = "column-toggle-tabbed"
 "Alt+Shift+Q" = "window-consume-or-expel-left"
 "Alt+Shift+E" = "window-consume-or-expel-right"
+"Alt+Shift+S" = "column-move-tab-previous"
+"Alt+Shift+D" = "column-move-tab-next"
 
 # Proportion & resize
 "Mod+Ctrl+Shift+Z" = "window-cycle-primary-extent"
