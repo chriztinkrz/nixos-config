@@ -28,6 +28,7 @@
       }
    },
    "launcher_window": {
+      "rounding": 13,
       "opacity": 0.7,
       "client_side_decorations": {
          "enabled": true,

@@ -64,7 +64,7 @@ font = "Zalando Sans SemiExpanded 14"
 visible = true
 hide_when_single = true
 corner_radius = 6
-tab_gap = 0
+tab_gap = 5
 attach = "none"
 max_tabs = 7
 
@@ -109,7 +109,7 @@ extent_presets = [0.33, 0.5, 0.66]
 [layout.struts]
 #left = 8
 #right = 8
-#top = 6
+top = -5
 #bottom = 12
 
 [layout.master]
