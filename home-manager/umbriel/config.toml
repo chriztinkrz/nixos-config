@@ -26,7 +26,7 @@ workspaces = 9
 mode = "master"
 
 [appearance]
-corner_radius = 8
+corner_radius = 13
 border_width = 5
 outer_border_width = 2
 opaque_fullscreen = true
@@ -51,6 +51,10 @@ offset_y = 0
 font = "Zalando Sans SemiExpanded 14"
 visible = true
 hide_when_single = true
+corner_radius = 6
+tab_gap = 0
+attach = "none"
+max_tabs = 7
 
 [animation]
 enabled = true
@@ -278,6 +282,7 @@ blur = false
 "Mod+W" = "workspace-previous"
 "Mod+S" = "workspace-next"
 "Mod+Tab" = "workspace-focus-last"
+"Mod+Z" = "spawn ~/.config/umbriel/scripts/focus_empty.py"
 
 # Move window to workspace
 "Ctrl+Shift+1" = "window-move-to-workspace --index 1"
@@ -316,8 +321,8 @@ blur = false
 # Proportion & resize
 "Mod+Ctrl+Shift+Z" = "window-cycle-primary-extent"
 "Mod+Ctrl+Shift+X" = "window-set-primary-extent 1.0"
-"Mod+Ctrl+D" = "window-modify-width-right 0.05"
-"Mod+Ctrl+A" = "window-modify-width-right -0.05"
+"Mod+Ctrl+D" = "window-modify-primary-extent 0.02"
+"Mod+Ctrl+A" = "window-modify-primary-extent -0.02"
 "Mod+Ctrl+Z" = "window-set-primary-extent 0.33"
 "Mod+Ctrl+X" = "window-set-primary-extent 0.50"
 "Mod+Ctrl+C" = "window-set-primary-extent 0.66"
