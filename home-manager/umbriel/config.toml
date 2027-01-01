@@ -22,11 +22,23 @@ position = [0, 0]
 scale = 0.88
 workspaces = 9
 
+[screenshot]
+region_modifier = "none"
+region_border_width = 5.0
+region_dim_opacity = 0.5
+show_region_hint = true
+show_region_dimensions = true
+freeze_screen = true
+confirm_region = true
+path = "~/Pictures/Screenshots/%d.%m.%Y %H:%M:%S.png"
+save_to_file = true
+copy_to_clipboard = true
+
 [output.eDP-1.layout]
 mode = "master"
 
 [appearance]
-corner_radius = 13
+corner_radius = 11
 border_width = 5
 outer_border_width = 2
 opaque_fullscreen = true
@@ -80,7 +92,7 @@ duration_ms = 600
 
 [animation.scratchpad]
 enabled = true
-curve = "spring:1,800"
+curve = "default_spring"
 dim = 0.4
 blur = false
 blur_strength = 1.0
@@ -218,7 +230,7 @@ blur = false
 [keybinds]
 # Reload & layout
 "Mod+R" = "config-reload"
-"Mod+Q" = "workspace-set-layout toggle scrolling master"
+"Mod+Q" = "workspace-set-layout toggle scrolling master stacking"
 
 # Rofi & Vicinae
 "Mod+grave" = "spawn ~/.config/rofi/scripts/wallpaper-rofi-2.sh"
@@ -310,7 +322,7 @@ blur = false
 # Window / layout state & tab groups
 "Mod+T" = "window-toggle-floating"
 "Mod+F" = "window-toggle-fullscreen"
-"Alt+grave" = "overview-toggle"
+"Alt+shift+tab" = "overview-toggle"
 "Ctrl+Shift+Z" = "window-close"
 "Alt+Shift+F" = "column-focus-tab-next"
 "Alt+Shift+A" = "column-focus-tab-previous"
@@ -359,9 +371,9 @@ blur = false
 "Mod+F1" = "zoom-out"
 "Mod+F3" = "zoom-reset"
 "Alt+Shift+Space" = "spawn hyprmag -s 2.5 -r 200"
-"Mod+F8" = { action = "spawn hypr-screenshot output", allow_when_locked = true }
-"Mod+F7" = { action = "spawn hypr-screenshot region", allow_when_locked = true }
-"Mod+F6" = "spawn hypr-screenshot window"
+"Mod+F8" = { action = "screenshot-all", allow_when_locked = true }
+"Mod+F7" = { action = "screenshot-region", allow_when_locked = true }
+"Mod+F6" = "screenshot-window"
 
 # Study tracking
 "Mod+Alt+F" = "spawn sh -c 'watson start study && notify-send \"WATSON\" \"study start\"'"
