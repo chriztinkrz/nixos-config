@@ -10,13 +10,16 @@
 
 {
    "$schema": "https://vicinae.com/schemas/config.json",
-   "pop_to_root_on_close": true,
+   "close_on_focus_loss": false,
+   "pop_to_root_on_close": false,
+   "pop_to_root_timeout": 5,
+   "escape_key_behavior": "close_window",
    "keybinding": "default",
    "search_files_in_root": true,
    "font": {
       "normal": {
-         "family": "Zalando Sans Expanded",
-         "size": 15
+         "family": "Zalando Sans SemiExpanded Light",
+         "size": 18
       }
    },
    "theme": {
@@ -25,16 +28,20 @@
       }
    },
    "launcher_window": {
-      "opacity": 1,
+      "opacity": 0.7,
       "client_side_decorations": {
          "enabled": true,
          "rounding": 8,
-         "border_width": 4
+         "border_width": 5
       },
       "size": {
          "width": 900,
          "height": 450
-      }
+      },
+      "compact_mode": {
+         "enabled": false
+      },
+      "floating_status_bar": true
    },
    "favorites": [],
    "providers": {

@@ -38,7 +38,7 @@ copy_to_clipboard = true
 mode = "master"
 
 [appearance]
-corner_radius = 11
+corner_radius = 12
 border_width = 5
 outer_border_width = 2
 opaque_fullscreen = true
@@ -103,13 +103,13 @@ curve = "spring:1,150"
 
 [layout]
 mode = "master"
-#gap = 18
+gap = 18
 extent_presets = [0.33, 0.5, 0.66]
 
 [layout.struts]
-#left = 18
-#right = 18
-top = 6
+#left = 8
+#right = 8
+#top = 6
 #bottom = 12
 
 [layout.master]
@@ -207,25 +207,7 @@ layout = { mode = "master" }
 index = 9
 layout = { mode = "master" }
 
-[[window_rule]]
-match.app_id = "^foot$"
-opacity = 0.75
-
-[[window_rule]]
-match.app_id = "^zed$"
-opacity = 0.75
-
-[[window_rule]]
-match.app_id = "^org\\.gnome\\.Nautilus$"
-default_scrolling_extent = 0.18
-
-[[layer_rule]]
-match.namespace = "^(selection|logout_dialog)$"
-blur = false
-
-[[layer_rule]]
-match.namespace = "^hyprmag$"
-blur = false
+## KEYBINDS ##
 
 [keybinds]
 
@@ -378,7 +360,27 @@ blur = false
 "Mod+Alt+F" = "spawn sh -c 'watson start study && notify-send \"WATSON\" \"study start\"'"
 "Mod+Alt+D" = "spawn sh -c 'watson stop && notify-send \"WATSON\" \"study stop\"'"
 
-## window rules ##
+## RULES ##
+
+[[window_rule]]
+match.app_id = "^foot$"
+opacity = 0.75
+
+[[window_rule]]
+match.app_id = "^zed$"
+opacity = 0.75
+
+[[window_rule]]
+match.app_id = "^org\\.gnome\\.Nautilus$"
+default_scrolling_extent = 0.18
+
+[[layer_rule]]
+match.namespace = "^(selection|logout_dialog)$"
+blur = false
+
+[[layer_rule]]
+match.namespace = "^hyprmag$"
+blur = false
 
 [[window_rule]]
 match = { app_id = ["^dev\\.zed\\.Zed$"] }
@@ -398,3 +400,14 @@ opacity = 0.7
 default_floating = true
 blur = true
 blur_ignore_alpha = 0.15
+
+[[window_rule]]
+match.app_id = "^vicinae$"
+blur = true
+blur_optimized = false
+
+[[layer_rule]]
+match.namespace = "^vicinae$"
+blur = true
+blur_optimized = false
+blur_ignore_alpha = 0.5
