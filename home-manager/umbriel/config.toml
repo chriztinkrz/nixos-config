@@ -131,7 +131,7 @@ shortcut_keys = "JKL;FDSAHGPOIUQWER"
 enabled = true
 
 [input.cursor]
-size = 24
+size = 44
 follows_focus = true
 warp_on_open = true
 hide_when_typing = true
@@ -318,13 +318,14 @@ blur = false
 
 # Window / layout state & tab groups
 "Mod+T" = "window-toggle-floating"
+"Mod+Shift+T" = "window-focus-switch-floating"
 "Mod+F" = "window-toggle-fullscreen"
 "Mod+Q" = "workspace-set-layout toggle scrolling master stacking"
 "Alt+shift+tab" = "overview-toggle"
 "Ctrl+Shift+Z" = "window-close"
 "Alt+Shift+F" = "column-focus-tab-next"
 "Alt+Shift+A" = "column-focus-tab-previous"
-"Mod+Shift+T" = "column-toggle-tabbed"
+"Alt+Shift+W" = "column-toggle-tabbed"
 "Alt+Shift+Q" = "window-consume-or-expel-left"
 "Alt+Shift+E" = "window-consume-or-expel-right"
 
@@ -393,6 +394,7 @@ blur_ignore_alpha = 0.15
 
 [[window_rule]]
 match = { app_id = ["^org\\.gnome\\.Nautilus$"] }
-opacity = 0.8
+opacity = 0.7
+default_floating = true
 blur = true
 blur_ignore_alpha = 0.15
