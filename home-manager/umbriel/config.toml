@@ -74,11 +74,15 @@ enabled = true
 
 [animation.windows_in]
 enabled = true
-style = "slide"
+style = "zoom"
+duration_ms = 300      # Increase from default 250ms (range: 1–10000)
+curve = "easeout"      # Or a custom cubic bezier like "0.16,1.0,0.3,1.0"
 
 [animation.windows_out]
 enabled = true
-style = "slide"
+style = "zoom"
+duration_ms = 300
+curve = "easeout"
 
 [animation.windows_move]
 enabled = true
