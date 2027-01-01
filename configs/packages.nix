@@ -183,6 +183,17 @@
   # normal packages
   xdg-desktop-portal-gnome
   xdg-desktop-portal-gtk
+
+  (pkgs.symlinkJoin {
+      name = "nautilus-blurred";
+      paths = [ pkgs.nautilus ];
+      buildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/nautilus \
+          --set GDK_WAYLAND_DISABLE ext_background_effect_manager_v1
+      '';
+    })
+
   awww
   playerctl
   ffmpegthumbnailer

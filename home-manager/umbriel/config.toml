@@ -51,7 +51,7 @@ noise = 0.25
 brightness = 0.85
 contrast = 0.95
 saturation = 1.2
-optimized = false
+optimized = true
 
 [appearance.shadow]
 enabled = false
