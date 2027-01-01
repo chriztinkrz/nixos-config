@@ -104,13 +104,13 @@ curve = "spring:1,150"
 
 [layout]
 mode = "master"
-gap = 18
+gap = 20
 extent_presets = [0.33, 0.5, 0.66]
 
 [layout.struts]
 #left = 8
 #right = 8
-top = -5
+top = -7
 #bottom = 12
 
 [layout.master]
