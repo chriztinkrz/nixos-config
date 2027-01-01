@@ -67,6 +67,7 @@ corner_radius = 6
 tab_gap = 5
 attach = "none"
 max_tabs = 7
+gap = 4
 
 [animation]
 enabled = true
