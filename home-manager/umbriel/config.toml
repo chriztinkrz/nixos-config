@@ -5,10 +5,10 @@ files = [
   "~/.config/umbriel/shaders/community/animation/shubh-swastik/effect.toml",
   "~/.config/umbriel/shaders/community/animation/crt-materialise/effect.toml",
   "~/.config/umbriel/shaders/community/animation/focus-ring-pulse/effect.toml",
-  "~/.config/umbriel/shaders/community/animation/water-conjure/effect.toml",
+  "~/.config/umbriel/shaders/community/animation/workspace-glitch-phase/effect.toml",
   "~/.config/umbriel/shaders/community/animation/spooky-move/effect.toml",
   "~/.config/umbriel/shaders/community/animation/glitch/effect.toml",
-  "~/.config/umbriel/shaders/community/border/singularity-ring/effect.toml",
+  "~/.config/umbriel/shaders/community/animation/paper-animation/effect.toml",
 ]
 
 [general]
@@ -81,14 +81,14 @@ enabled = true
 
 [animation.windows_in]
 enabled = true
-effect = "water-conjure"
+effect = "paper-animation"
 duration_ms = 700
 curve = "linear"
 
 [animation.windows_out]
 enabled = true
-effect = "water-conjure"
-duration_ms = 1000
+effect = "paper-animation"
+duration_ms = 700
 curve = "linear"
 
 [animation.windows_move]
@@ -100,8 +100,8 @@ curve = "easeout"
 [animation.workspaces]
 enabled = true
 style = "reveal"
-# effect = "witching-hour"
-effect = "shubh-swastik"
+effect = "workspace-glitch-phase"
+# effect = "shubh-swastik"
 duration_ms = 500
 curve = "linear"
 
@@ -121,7 +121,7 @@ blur_strength = 1.0
 
 [animation.border]
 enabled = true
-effect = "focus-ring-pulse"
+# effect = "focus-ring-pulse"
 curve = "linear"
 duration_ms = 400
 
@@ -132,7 +132,7 @@ curve = "easeoutcubic"
 duration_ms = 500
 
 [effects]
-border = "singularity-ring"
+# border = "accent-pulse"
 
 [layout]
 mode = "master"

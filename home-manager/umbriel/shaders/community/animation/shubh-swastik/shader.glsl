@@ -13,7 +13,7 @@ const float HOOK_LEN     = 1.0;   // Hook length, fraction of the stem (1.0 keep
 const float TIP_LEN      = 0.17;  // Flicked tip at the end of each hook, fraction of the stem.
 const float TIP_TAPER    = 0.65;  // Tip thickness at its end, fraction of the arm thickness.
 const float TIP_ANGLE    = 38.0;  // Degrees the tip turns outward, away from the centre.
-const float LINE         = 0.022; // Bright outline core, fraction of the stem.
+const float LINE         = 0.025; // Bright outline core, fraction of the stem.
 const float GLOW         = 0.07;  // Glow falloff around lines, fraction of the stem.
 const float SHIMMER      = 0.25;  // 0..1; energy flowing along the lines. 0 = steady.
 const float RING_INNER   = 1.85;  // Ring radii, in stems; the diyas sit between them.

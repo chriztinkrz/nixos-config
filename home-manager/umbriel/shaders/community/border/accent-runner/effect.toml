@@ -7,6 +7,6 @@ speed = 2.0
 animated = true
 
 [effects.preset."accent-runner".light]
-spread = 48
-intensity = 2.0
-threshold = 0.4
+spread = 100
+intensity = 4.0
+threshold = 0.1
