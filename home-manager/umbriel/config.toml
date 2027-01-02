@@ -100,8 +100,8 @@ curve = "easeout"
 [animation.workspaces]
 enabled = true
 style = "reveal"
-effect = "workspace-glitch-phase"
-# effect = "shubh-swastik"
+# effect = "workspace-glitch-phase"
+effect = "shubh-swastik"
 duration_ms = 500
 curve = "linear"
 

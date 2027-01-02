@@ -1,8 +1,8 @@
 // Spooky Move: adapted from Barrulus's Wobbly Move (MIT).
 // A slow, deeply stretching sheet for animated moves and resizes.
 // Deformation follows the event timeline, not pointer velocity.
-const float STRETCH_STRENGTH = 3.0;
-const float SWAY_CYCLES = 1.5;
+const float STRETCH_STRENGTH = 1.0;
+const float SWAY_CYCLES = 1.15;
 
 vec4 animation(vec2 uv) {
     float p = clamp(umbriel_linear_progress, 0.0, 1.0);
