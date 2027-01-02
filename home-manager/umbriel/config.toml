@@ -102,7 +102,7 @@ enabled = true
 style = "reveal"
 # effect = "witching-hour"
 effect = "shubh-swastik"
-duration_ms = 400
+duration_ms = 500
 curve = "linear"
 
 [animation.layers]
@@ -262,8 +262,8 @@ layout = { mode = "master" }
 "Mod+Escape" = "spawn wlogout"
 "Mod+C" = "spawn fish -c toggle_effects"
 "Ctrl+F4" = "spawn pkill wl"
-"Print" = { action = "spawn fish -c start-rec", allow_when_locked = true }
-"Scroll_Lock" = { action = "spawn fish -c stop-rec", allow_when_locked = true }
+"Super+Alt+Shift+Ctrl+T" = { action = "spawn fish -c start-rec", allow_when_locked = true }
+"Super+Alt+Shift+Ctrl+R" = { action = "spawn fish -c stop-rec", allow_when_locked = true }
 
 # Pointer controls (wlrctl / wl-kbptr)
 "Mod+I" = "spawn wlrctl pointer move 0 -50"
