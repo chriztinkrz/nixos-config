@@ -1,12 +1,13 @@
 [include]
 files = [
   "~/.cache/hellwal/umbriel.toml",
-  "~/.config/umbriel/shaders/community/animation/workspace-burn/effect.toml",
+  "~/.config/umbriel/shaders/community/animation/overview-glow/effect.toml",
   "~/.config/umbriel/shaders/community/animation/shubh-swastik/effect.toml",
   "~/.config/umbriel/shaders/community/animation/crt-materialise/effect.toml",
   "~/.config/umbriel/shaders/community/animation/focus-ring-pulse/effect.toml",
   "~/.config/umbriel/shaders/community/animation/water-conjure/effect.toml",
-  "~/.config/umbriel/shaders/community/animation/spooky-move/effect.toml"
+  "~/.config/umbriel/shaders/community/animation/spooky-move/effect.toml",
+  "~/.config/umbriel/shaders/community/animation/glitch/effect.toml",
 ]
 
 [general]
@@ -80,19 +81,19 @@ enabled = true
 [animation.windows_in]
 enabled = true
 effect = "water-conjure"
-duration_ms = 1000
+duration_ms = 700
 curve = "linear"
 
 [animation.windows_out]
 enabled = true
 effect = "water-conjure"
-duration_ms = 1500
+duration_ms = 1000
 curve = "linear"
 
 [animation.windows_move]
 enabled = true
 effect = "after-dark.spooky-move"
-duration_ms = 600
+duration_ms = 500
 curve = "easeout"
 
 [animation.workspaces]
@@ -100,12 +101,13 @@ enabled = true
 style = "reveal"
 # effect = "workspace-burn"
 effect = "shubh-swastik"
-duration_ms = 450
+duration_ms = 400
 curve = "linear"
 
 [animation.layers]
 enabled = true
-duration_ms = 600
+effect = "glitch"
+duration_ms = 400
 
 [animation.scratchpad]
 enabled = true
@@ -121,6 +123,12 @@ enabled = true
 effect = "focus-ring-pulse"
 curve = "linear"
 duration_ms = 400
+
+[animation.overview]
+enabled = true
+effect = "overview-glow"
+curve = "easeoutcubic"
+duration_ms = 500
 
 [layout]
 mode = "master"
