@@ -108,7 +108,7 @@ curve = "linear"
 [animation.layers]
 enabled = true
 effect = "glitch"
-duration_ms = 400
+duration_ms = 500
 
 [animation.scratchpad]
 enabled = true
@@ -460,6 +460,8 @@ hide_when_empty = true
 [[window_rule]]
 match = { app_id = ["^scratchpad-term$"] }
 default_scratchpad = "term"
+opacity = 0.7
+blur_optimized = true
 default_floating = true
 default_floating_size = { width = 0.4, height = 0.5 }
 default_position = { anchor = "center", x = 0, y = 0 }

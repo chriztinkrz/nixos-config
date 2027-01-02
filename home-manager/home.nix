@@ -45,6 +45,7 @@ in
     "ytm-player/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${configDirectory}/ytm-player/config.toml";
     "ytm-player/keymap.toml".source = config.lib.file.mkOutOfStoreSymlink "${configDirectory}/ytm-player/keymap.toml";
     "umbriel".source = config.lib.file.mkOutOfStoreSymlink "${configDirectory}/umbriel";
+    "swayosd".source = config.lib.file.mkOutOfStoreSymlink "${configDirectory}/swayosd";
   };
 
   home.file = {
