@@ -12,6 +12,6 @@ padding = 22
 overlay = "singularity-inner"
 
 [effects.preset.singularity-ring.light]
-spread = 10
-intensity = 0.4
+spread = 15
+intensity = 0.5
 threshold = 0.5

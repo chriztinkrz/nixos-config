@@ -8,6 +8,7 @@ files = [
   "~/.config/umbriel/shaders/community/animation/water-conjure/effect.toml",
   "~/.config/umbriel/shaders/community/animation/spooky-move/effect.toml",
   "~/.config/umbriel/shaders/community/animation/glitch/effect.toml",
+  "~/.config/umbriel/shaders/community/border/singularity-ring/effect.toml",
 ]
 
 [general]
@@ -99,7 +100,7 @@ curve = "easeout"
 [animation.workspaces]
 enabled = true
 style = "reveal"
-# effect = "workspace-burn"
+# effect = "witching-hour"
 effect = "shubh-swastik"
 duration_ms = 400
 curve = "linear"
@@ -129,6 +130,9 @@ enabled = true
 effect = "overview-glow"
 curve = "easeoutcubic"
 duration_ms = 500
+
+[effects]
+border = "singularity-ring"
 
 [layout]
 mode = "master"
