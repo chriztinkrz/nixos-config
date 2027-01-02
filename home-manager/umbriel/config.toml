@@ -1,18 +1,23 @@
-[include.optional]
+[include]
 files = [
   "~/.cache/hellwal/umbriel.toml",
+  "~/.config/umbriel/shaders/community/animation/workspace-burn/effect.toml",
+  "~/.config/umbriel/shaders/community/animation/shubh-swastik/effect.toml",
+  "~/.config/umbriel/shaders/community/animation/crt-materialise/effect.toml",
+  "~/.config/umbriel/shaders/community/animation/focus-ring-pulse/effect.toml",
+  "~/.config/umbriel/shaders/community/animation/water-conjure/effect.toml",
+  "~/.config/umbriel/shaders/community/animation/spooky-move/effect.toml"
 ]
 
 [general]
 autostart = [
-  "zen-beta",
+  # "zen-beta",
   "sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DBUS_SESSION_BUS_ADDRESS && waybar &'",
   "~/.config/hypr/scripts/startup_script.sh",
   "vicinae server",
   "avizo-service",
   "easyeffects --gapplication-service",
   "wl-paste --watch cliphist store",
-  "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1 nautilus",
 ]
 focus_on_activate = true
 
@@ -74,22 +79,29 @@ enabled = true
 
 [animation.windows_in]
 enabled = true
-style = "zoom"
-duration_ms = 300      # Increase from default 250ms (range: 1–10000)
-curve = "easeout"      # Or a custom cubic bezier like "0.16,1.0,0.3,1.0"
+effect = "water-conjure"
+duration_ms = 1000
+curve = "linear"
 
 [animation.windows_out]
 enabled = true
-style = "zoom"
-duration_ms = 300
-curve = "easeout"
+effect = "water-conjure"
+duration_ms = 1500
+curve = "linear"
 
 [animation.windows_move]
 enabled = true
+effect = "after-dark.spooky-move"
+duration_ms = 600
+curve = "easeout"
 
 [animation.workspaces]
 enabled = true
-style = "slide"
+style = "reveal"
+# effect = "workspace-burn"
+effect = "shubh-swastik"
+duration_ms = 450
+curve = "linear"
 
 [animation.layers]
 enabled = true
@@ -97,14 +109,18 @@ duration_ms = 600
 
 [animation.scratchpad]
 enabled = true
-curve = "default_spring"
+effect = "crt-materialise"
+curve = "easeoutcubic"
+duration_ms = 400
 dim = 0.4
 blur = false
 blur_strength = 1.0
 
 [animation.border]
 enabled = true
-curve = "spring:1,150"
+effect = "focus-ring-pulse"
+curve = "linear"
+duration_ms = 400
 
 [layout]
 mode = "master"
@@ -309,6 +325,7 @@ layout = { mode = "master" }
 "Mod+F" = "window-toggle-fullscreen"
 "Mod+Q" = "workspace-set-layout toggle scrolling master stacking"
 "Alt+shift+tab" = "overview-toggle"
+"Alt+shift+ctrl+tab" = "overview-toggle spread"
 "Ctrl+Shift+Z" = "window-close"
 "Alt+Shift+F" = "column-focus-tab-next"
 "Alt+Shift+A" = "column-focus-tab-previous"
@@ -332,7 +349,7 @@ layout = { mode = "master" }
 "Mod+Ctrl+MouseRight" = "window-resize-drag"
 
 # Scratchpad & minimize
-"Mod+Ctrl+Space" = "scratchpad-toggle"
+"Mod+Ctrl+Space" = "scratchpad-toggle term"
 "Mod+Alt+Shift+Space" = "window-minimize"
 "Mod+Alt+Shift+Ctrl+Space" = "window-restore-minimized"
 
@@ -404,7 +421,6 @@ blur_ignore_alpha = 0.15
 [[window_rule]]
 match = { app_id = ["^org\\.gnome\\.Nautilus$"] }
 opacity = 0.7
-default_floating = true
 blur = true
 blur_ignore_alpha = 0.15
 
@@ -413,8 +429,25 @@ match.app_id = "^vicinae$"
 blur = true
 blur_optimized = false
 
+[[window_rule]]
+match = { is_scratchpad = true }
+default_floating_size = { width = 0.75, height = 0.75 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
 [[layer_rule]]
 match.namespace = "^vicinae$"
 blur = true
 blur_optimized = false
 blur_ignore_alpha = 0.5
+
+[[scratchpad]]
+name = "term"
+spawn_when_empty = "foot --app-id=scratchpad-term"
+hide_when_empty = true
+
+[[window_rule]]
+match = { app_id = ["^scratchpad-term$"] }
+default_scratchpad = "term"
+default_floating = true
+default_floating_size = { width = 0.4, height = 0.5 }
+default_position = { anchor = "center", x = 0, y = 0 }

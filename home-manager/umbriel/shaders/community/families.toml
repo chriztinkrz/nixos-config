@@ -1,0 +1,211 @@
+# Catalogue-only family definitions. Members reference existing shader IDs.
+# Defaults select standalone effects; companion overlays stay attached to borders.
+
+[families.after-dark]
+publish = true
+name = "After Dark"
+description = "Pumpkin vines, witchfire, haunted glass and fog for a Halloween desktop."
+members = ["cursor/witchfire", "border/somethings-watching", "window/somethings-watching-overlay", "window/haunted-glass", "screen/midnight-fog", "animation/crescent-reveal", "animation/candle-snuff", "animation/witching-hour", "animation/spooky-move"]
+tags = ["horror", "fire"]
+
+[families.after-dark.defaults]
+"effects.cursor" = "cursor/witchfire"
+"effects.border" = "border/somethings-watching"
+"effects.window" = "window/haunted-glass"
+"effects.screen" = "screen/midnight-fog"
+"animation.windows_in" = "animation/crescent-reveal"
+"animation.windows_out" = "animation/candle-snuff"
+"animation.workspaces" = "animation/witching-hour"
+"animation.windows_move" = "animation/spooky-move"
+
+[families.beach-surf]
+publish = true
+name = "Beach Surf"
+description = "Coordinated surf and foam around windows and through their transitions, with a bioluminescent Pond Wake cursor trail."
+members = ["animation/beach-surf-animation", "border/beach-surf", "window/beach-surf-overlay", "cursor/pond-wake"]
+tags = ["water", "nature"]
+
+[families.beach-surf.defaults]
+"effects.cursor" = "cursor/pond-wake"
+"effects.border" = "border/beach-surf"
+"animation.windows_in" = "animation/beach-surf-animation"
+"animation.windows_out" = "animation/beach-surf-animation"
+
+[families.diwali]
+publish = true
+name = "Diwali"
+description = "Oil lamps, sparkling lights, festival trails, cloud-puff window transitions, and Rangoli Iris or Shubh Swastik workspace reveals."
+members = ["border/diya-lights", "window/diya-glow-overlay", "cursor/festival-sparks", "window/firelit-clouds", "animation/rangoli-iris", "animation/shubh-swastik", "animation/cloud-puff"]
+tags = ["festival", "glow"]
+
+[families.diwali.defaults]
+"animation.windows_in" = "animation/cloud-puff"
+"animation.windows_out" = "animation/cloud-puff"
+"effects.border" = "border/diya-lights"
+"effects.window" = "window/firelit-clouds"
+"effects.cursor" = "cursor/festival-sparks"
+"animation.workspaces" = "animation/rangoli-iris"
+
+[families.flowering-vine]
+publish = true
+name = "Flowering Vine"
+description = "Flowering borders, a blossom cursor trail, dappled window light and windborne petal transitions, with a rolling vine workspace plait."
+members = ["border/flowering-vine", "window/flowering-vine-overlay", "cursor/blossom-trail", "window/dappled-light", "animation/vine-plait", "animation/petal-gather", "animation/petal-scatter"]
+tags = ["nature"]
+
+[families.flowering-vine.defaults]
+"effects.border" = "border/flowering-vine"
+"effects.window" = "window/dappled-light"
+"effects.cursor" = "cursor/blossom-trail"
+"animation.workspaces" = "animation/vine-plait"
+"animation.windows_in" = "animation/petal-gather"
+"animation.windows_out" = "animation/petal-scatter"
+
+[families.ghostly-tear]
+publish = true
+name = "Ghostly Tear"
+description = "Pearl, mint and lavender fabric, wisps and ghostly reveals, with Spectral Wake by default, two alternative cursor trails and stretchy Spooky Move motion."
+members = ["animation/ghostly-tear", "animation/ghostly-tear-wave", "border/ghostly-tear-border", "window/ghostly-tear-overlay", "cursor/ghost-thread", "cursor/frayed-veil", "cursor/spectral-wake", "animation/spooky-move"]
+tags = ["horror", "texture"]
+
+[families.ghostly-tear.defaults]
+"effects.cursor" = "cursor/spectral-wake"
+"animation.windows_move" = "animation/spooky-move"
+"effects.border" = "border/ghostly-tear-border"
+"animation.windows_in" = "animation/ghostly-tear-wave"
+"animation.windows_out" = "animation/ghostly-tear-wave"
+"animation.workspaces" = "animation/ghostly-tear"
+
+[families.kzzzt]
+publish = true
+name = "kzzzt"
+description = "Circuit traces and phosphor glitches across opening, closing, borders and windows, with a compact sparking circuit cursor trail."
+members = ["animation/kzzzt-open", "animation/kzzzt-close", "border/kzzzt-ring", "window/kzzzt", "cursor/kzzzt-trail"]
+tags = ["glitch", "circuit"]
+
+[families.kzzzt.defaults]
+"effects.cursor" = "cursor/kzzzt-trail"
+"effects.border" = "border/kzzzt-ring"
+"effects.window" = "window/kzzzt"
+"animation.windows_in" = "animation/kzzzt-open"
+"animation.windows_out" = "animation/kzzzt-close"
+
+[families.paper]
+publish = true
+name = "Paper"
+description = "Paper edges and crumpled stationery with a matching opening and closing transition, plus a short dripping-ink cursor with ragged splotches."
+members = ["animation/paper-animation", "border/paper", "window/paper-overlay", "window/paper-content", "cursor/ink-drip"]
+tags = ["texture"]
+
+[families.paper.defaults]
+"effects.cursor" = "cursor/ink-drip"
+"effects.border" = "border/paper"
+"effects.window" = "window/paper-content"
+"animation.windows_in" = "animation/paper-animation"
+"animation.windows_out" = "animation/paper-animation"
+
+[families.psychedelic]
+publish = true
+name = "Psychedelic"
+description = "Coordinated kaleidoscopic borders, window patterns and fractal transitions, with a sharp, short-lived fractal cursor trail."
+members = ["animation/fractal-iris", "border/fractal-flow", "window/fractal-flow-overlay", "window/fractal-veil", "animation/fractal-bloom", "cursor/fractal-trail"]
+tags = ["psychedelic", "geometric", "colourful"]
+
+[families.psychedelic.defaults]
+"effects.cursor" = "cursor/fractal-trail"
+"effects.border" = "border/fractal-flow"
+"effects.window" = "window/fractal-veil"
+"animation.workspaces" = "animation/fractal-iris"
+"animation.windows_in" = "animation/fractal-bloom"
+"animation.windows_out" = "animation/fractal-bloom"
+
+[families.vampire]
+publish = true
+name = "Vampire"
+description = "Blood-washed transitions, a heartbeat border and a bat-filled cursor trail."
+members = ["animation/blood-in", "animation/blood-out", "border/heartbeat", "animation/vampire-blood-wash", "animation/blood-sweep", "cursor/vampire-wake"]
+tags = ["horror", "blood"]
+
+[families.vampire.defaults]
+"effects.border" = "border/heartbeat"
+"effects.cursor" = "cursor/vampire-wake"
+"animation.windows_in" = "animation/blood-in"
+"animation.windows_out" = "animation/blood-out"
+"animation.workspaces" = "animation/vampire-blood-wash"
+
+[families.wobbly]
+publish = true
+name = "Wobbly"
+description = "Elastic window movement with matching opening and closing deformation."
+members = ["animation/wobbly-lifecycle", "animation/wobbly-move"]
+tags = ["playful"]
+
+[families.wobbly.defaults]
+"animation.windows_in" = "animation/wobbly-lifecycle"
+"animation.windows_out" = "animation/wobbly-lifecycle"
+"animation.windows_move" = "animation/wobbly-move"
+
+[families.arcane]
+publish = true
+name = "Arcane Inspired"
+description = "Cyan Hextech filaments, magenta painted fractures and brass geometry across every effect slot."
+members = ["border/arcane-hextech-filament", "window/arcane-painted-glass", "screen/arcane-undercity-atmosphere", "cursor/arcane-powder-trail", "animation/arcane-hexcore-assembly", "animation/arcane-paintburst", "animation/arcane-anomaly", "animation/arcane-smuggled-signal", "animation/arcane-piltover-slide", "animation/arcane-ekko-echo", "animation/arcane-blueprint-unfold", "animation/arcane-charge-transfer", "animation/arcane-ink-recede"]
+tags = ["geometric", "glow"]
+
+[families.arcane.defaults]
+"effects.border" = "border/arcane-hextech-filament"
+"effects.window" = "window/arcane-painted-glass"
+"effects.screen" = "screen/arcane-undercity-atmosphere"
+"effects.cursor" = "cursor/arcane-powder-trail"
+"animation.windows_in" = "animation/arcane-hexcore-assembly"
+"animation.windows_out" = "animation/arcane-paintburst"
+"animation.workspaces" = "animation/arcane-anomaly"
+"animation.scratchpad" = "animation/arcane-smuggled-signal"
+"animation.layers" = "animation/arcane-piltover-slide"
+"animation.windows_move" = "animation/arcane-ekko-echo"
+"animation.overview" = "animation/arcane-blueprint-unfold"
+"animation.border" = "animation/arcane-charge-transfer"
+"animation.dim_unfocused" = "animation/arcane-ink-recede"
+
+[families.singularity]
+publish = true
+name = "Singularity"
+description = "A singularity's corona around the focused window with its disc's plasma just inside, and a miniature of it orbiting the pointer."
+members = ["border/singularity-ring", "window/singularity-inner", "cursor/singularity-cursor"]
+tags = ["space"]
+
+[families.singularity.defaults]
+"effects.border" = "border/singularity-ring"
+"effects.cursor" = "cursor/singularity-cursor"
+
+[families.christmas]
+publish = true
+name = "Christmas"
+description = "Festive lights, gold and silver tinsel, unicorn presents, Santa faces, candy canes, a sleigh cursor, a snowflake trail and whole-output snowfall."
+members = ["border/fairy-lights", "border/tinsel-gold", "border/tinsel-silver", "border/unicorn-parade", "cursor/snowflake-trail", "screen/christmas-snow", "window/tinsel-gold-overlay", "window/tinsel-silver-overlay", "window/unicorn-parade-overlay", "cursor/santa-cursor", "border/candy-cane", "border/santa-corners", "window/candy-cane-overlay", "window/santa-corners-overlay"]
+tags = ["festival", "nature"]
+
+[families.christmas.defaults]
+"effects.border" = "border/tinsel-gold"
+"effects.cursor" = "cursor/snowflake-trail"
+"effects.screen" = "screen/christmas-snow"
+
+[families.glass]
+publish = true
+name = "Glass"
+description = "Liquid lenses, frost, smoke, fire and ripples behind translucent windows. Choose one backdrop per window rule."
+members = [
+  "backdrop/gentle-liquid-glass",
+  "backdrop/clear-liquid-glass",
+  "backdrop/frosted-liquid-glass",
+  "backdrop/dark-frosted-liquid-glass",
+  "backdrop/pink-cloud-glass",
+  "backdrop/grey-smoke-glass",
+  "backdrop/rainbow-smoke-glass",
+  "backdrop/flame-tendril-glass",
+  "backdrop/rainfall-glass",
+  "backdrop/ripple-drops-glass",
+  "backdrop/rorschach-glass",
+  "backdrop/speaker-ripple-glass",
+]
+tags = ["texture", "water"]

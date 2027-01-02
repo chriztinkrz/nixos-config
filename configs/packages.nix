@@ -300,6 +300,7 @@
   swayosd
   waybar
   kitty
+  ventoy-full
 
   ]++ (import ./legacy_launcher/legacy_launcher.nix { inherit pkgs; });
 }

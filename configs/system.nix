@@ -331,6 +331,10 @@
     shell = pkgs.fish;
   };
 
+  nixpkgs.config.permittedInsecurePackages = [
+    "ventoy-1.1.18"
+  ];
+
   # no need to change this ig
   system.stateVersion = "25.11";
 
